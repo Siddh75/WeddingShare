@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Share - Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-accent: #f3f4f6;
+            --border-color: #e5e7eb;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .user-details h3 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .user-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .section {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .section h2 {
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+        }
+
+        .btn-outline {
+            background: var(--bg-primary);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .media-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .media-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .media-preview img, .media-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-info {
+            flex: 1;
+        }
+
+        .media-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .media-info p {
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+        }
+
+        .media-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-revoked {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .alert-error {
+            background: rgba(248, 113, 113, 0.1);
+            color: var(--error-color);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-controls .form-group {
+            margin-bottom: 0;
+        }
+
+        .filter-controls label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .filter-controls select {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-controls input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-controls input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .bulk-actions-bar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bulk-info {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bulk-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bulk-buttons .btn {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .media-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card.pending {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .stat-card.approved {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .stat-card.rejected {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .media-item {
+            position: relative;
+        }
+
+        .media-checkbox {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        .media-item.selected {
+            border: 2px solid var(--primary-color);
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .media-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+        }
+
+        .media-type-badge {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .media-meta p {
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .media-tags {
+            margin: 15px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg-accent);
+            color: var(--text-primary);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin: 2px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tag.no-tags {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .media-status {
+            margin-top: 15px;
+        }
+
+        .media-preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img,
+        .modal-content video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .status-badge.status-revoked {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--error-color);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .media-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+        }
+
+        .media-type-badge {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .media-meta p {
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+
+        .media-tags {
+            margin: 15px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg-accent);
+            color: var(--text-primary);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin: 2px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tag.no-tags {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .media-status {
+            margin-top: 15px;
+        }
+
+        .media-preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img,
+        .modal-content video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.status-approved {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success-color);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .status-badge.status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning-color);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .user-email-dropdown {
+            position: relative;
+        }
+
+        .clickable-email {
+            cursor: pointer;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .clickable-email:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            min-width: 150px;
+            z-index: 1000;
+            margin-top: 5px;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-accent);
+        }
+
+        .dropdown-item i {
+            color: var(--text-secondary);
+            width: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .media-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .media-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Admin Panel</h1>
+            <p>Manage your wedding events and media</p>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <div class="nav-links">
+                <a href="#" class="active" onclick="showSection('event', this)">Event Management</a>
+                <a href="#" onclick="showSection('media', this)">Media Management</a>
+                <button class="btn btn-outline" onclick="viewAsGuest()" style="margin-left: 10px;">View as Guest</button>
+            </div>
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">A</div>
+                <div class="user-details">
+                    <h3 id="userName">Admin User</h3>
+                    <div class="user-email-dropdown">
+                        <p id="userEmail" class="clickable-email">admin@example.com</p>
+                        <div class="dropdown-menu hidden" id="userDropdown">
+                            <button class="dropdown-item" onclick="handleLogout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Event Management Section -->
+        <div class="section" id="eventSection">
+            <h2>Event Management</h2>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Date</label>
+                    <input type="datetime-local" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation">
+                </div>
+                <button type="submit" class="btn">Create Event</button>
+            </form>
+
+            <div class="grid" id="eventsGrid">
+                <!-- Events will be populated here -->
+            </div>
+        </div>
+
+        <!-- Media Management Section -->
+        <div class="section hidden" id="mediaSection">
+            <h2>Media Management</h2>
+            <p style="margin-bottom: 20px; color: #666;">
+                All uploaded media is automatically approved and visible to users. Admins can revoke specific media items to remove them from public view.
+            </p>
+            
+            <!-- Bulk Actions Bar -->
+            <div class="bulk-actions-bar hidden" id="bulkActionsBar">
+                <div class="bulk-info">
+                    <span id="selectedCount">0</span> items selected
+                </div>
+                <div class="bulk-buttons">
+                    <button class="btn btn-success" onclick="bulkApprove()">
+                        <i class="fas fa-check"></i> Approve Selected
+                    </button>
+                    <button class="btn btn-danger" onclick="bulkReject()">
+                        <i class="fas fa-times"></i> Reject Selected
+                    </button>
+                    <button class="btn btn-warning" onclick="bulkDelete()">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                    <button class="btn btn-outline" onclick="clearSelection()">
+                        <i class="fas fa-times"></i> Clear Selection
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Filter Controls -->
+            <div class="filter-controls">
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="mediaStatusFilter">Status</label>
+                        <select id="mediaStatusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending Approval</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mediaEventFilter">Event</label>
+                        <select id="mediaEventFilter">
+                            <option value="">All Events</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mediaUploaderFilter">Uploader</label>
+                        <select id="mediaUploaderFilter">
+                            <option value="">All Uploaders</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mediaTypeFilter">Type</label>
+                        <select id="mediaTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="image">Images</option>
+                            <option value="video">Videos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-outline" onclick="resetFilters()">
+                            <i class="fas fa-refresh"></i> Reset Filters
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="mediaSearch">Search</label>
+                        <input type="text" id="mediaSearch" placeholder="Search by filename, tags, or description...">
+                    </div>
+                    <div class="form-group">
+                        <label for="mediaSort">Sort By</label>
+                        <select id="mediaSort">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="filename">Filename</option>
+                            <option value="size">File Size</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Stats -->
+            <div class="media-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMedia">0</div>
+                    <div class="stat-label">Total Media</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-number" id="pendingMedia">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card approved">
+                    <div class="stat-number" id="approvedMedia">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+                <div class="stat-card rejected">
+                    <div class="stat-number" id="rejectedMedia">0</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+            </div>
+            
+            <div id="mediaContainer">
+                <!-- Media will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let authToken = null;
+        let currentUser = null;
+        let events = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            authToken = localStorage.getItem('authToken');
+            if (!authToken) {
+                window.location.href = '/';
+                return;
+            }
+            loadProfile();
+            
+            // Add filter event listeners
+            document.getElementById('mediaStatusFilter').addEventListener('change', filterMedia);
+            document.getElementById('mediaEventFilter').addEventListener('change', filterMedia);
+            document.getElementById('mediaUploaderFilter').addEventListener('change', filterMedia);
+            document.getElementById('mediaTypeFilter').addEventListener('change', filterMedia);
+    
+            document.getElementById('mediaSort').addEventListener('change', filterMedia);
+            document.getElementById('mediaSearch').addEventListener('input', debounce(filterMedia, 300));
+            
+            // Add document click listener for dropdown
+            document.addEventListener('click', handleDocumentClick);
+        });
+
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/auth/profile', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUser = data.user;
+                    
+                    if (!currentUser.is_admin) {
+                        window.location.href = '/';
+                        return;
+                    }
+
+                    displayUserInfo();
+                    loadEvents();
+                    // Show event section by default
+                    showSection('event', document.querySelector('.nav-links a'));
+                } else {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Profile error:', error);
+                window.location.href = '/';
+            }
+        }
+
+        function displayUserInfo() {
+            document.getElementById('userName').textContent = currentUser.name || currentUser.email;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = (currentUser.name || currentUser.email).charAt(0).toUpperCase();
+            
+            // Add click event to email for dropdown
+            const userEmail = document.getElementById('userEmail');
+            userEmail.onclick = toggleUserDropdown;
+        }
+
+        async function loadEvents() {
+            try {
+                const response = await fetch('/api/events');
+                if (response.ok) {
+                    const data = await response.json();
+                    events = data.events || [];
+                    displayEvents();
+                }
+            } catch (error) {
+                console.error('Load events error:', error);
+            }
+        }
+
+        function displayEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+
+            events.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${event.name}</h3>
+                    <p><strong>Description:</strong> ${event.description || 'No description'}</p>
+                    <p><strong>Date:</strong> ${new Date(event.date).toLocaleString()}</p>
+                    <p><strong>Location:</strong> ${event.location || 'Location TBD'}</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-warning" onclick="editEvent(${event.id})">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteEvent(${event.id})">Delete</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.getElementById('eventForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Convert datetime-local to proper ISO string format
+            const dateValue = document.getElementById('eventDate').value;
+            let formattedDate = dateValue;
+            
+            if (dateValue) {
+                // Add seconds and timezone if not present
+                if (dateValue.length === 16) { // YYYY-MM-DDTHH:MM format
+                    formattedDate = dateValue + ':00Z'; // Add seconds and UTC timezone
+                }
+            }
+            
+            const eventData = {
+                name: document.getElementById('eventName').value,
+                description: document.getElementById('eventDescription').value,
+                date: formattedDate,
+                location: document.getElementById('eventLocation').value
+            };
+
+            try {
+                const response = await fetch('/api/admin/events', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(eventData)
+                });
+
+                if (response.ok) {
+                    showAlert('Event created successfully!', 'success');
+                    document.getElementById('eventForm').reset();
+                    loadEvents();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to create event', 'error');
+                }
+            } catch (error) {
+                console.error('Create event error:', error);
+                showAlert('Failed to create event', 'error');
+            }
+        });
+
+        async function editEvent(eventId) {
+            const event = events.find(e => e.id == eventId);
+            if (!event) return;
+
+            // Populate form for editing
+            document.getElementById('eventName').value = event.name;
+            document.getElementById('eventDescription').value = event.description || '';
+            document.getElementById('eventDate').value = new Date(event.date).toISOString().slice(0, 16);
+            document.getElementById('eventLocation').value = event.location || '';
+
+            // Change form to update mode
+            const submitBtn = document.querySelector('#eventForm button[type="submit"]');
+            submitBtn.textContent = 'Update Event';
+            submitBtn.onclick = () => updateEvent(eventId);
+        }
+
+        async function updateEvent(eventId) {
+            // Convert datetime-local to proper ISO string format
+            const dateValue = document.getElementById('eventDate').value;
+            let formattedDate = dateValue;
+            
+            if (dateValue) {
+                // Add seconds and timezone if not present
+                if (dateValue.length === 16) { // YYYY-MM-DDTHH:MM format
+                    formattedDate = dateValue + ':00Z'; // Add seconds and UTC timezone
+                }
+            }
+            
+            const eventData = {
+                name: document.getElementById('eventName').value,
+                description: document.getElementById('eventDescription').value,
+                date: formattedDate,
+                location: document.getElementById('eventLocation').value
+            };
+
+            try {
+                const response = await fetch(`/api/admin/events/${eventId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(eventData)
+                });
+
+                if (response.ok) {
+                    showAlert('Event updated successfully!', 'success');
+                    document.getElementById('eventForm').reset();
+                    loadEvents();
+                    
+                    // Reset form to create mode
+                    const submitBtn = document.querySelector('#eventForm button[type="submit"]');
+                    submitBtn.textContent = 'Create Event';
+                    submitBtn.onclick = null;
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to update event', 'error');
+                }
+            } catch (error) {
+                console.error('Update event error:', error);
+                showAlert('Failed to update event', 'error');
+            }
+        }
+
+        async function deleteEvent(eventId) {
+            if (!confirm('Are you sure you want to delete this event?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/events/${eventId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    showAlert('Event deleted successfully!', 'success');
+                    loadEvents();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to delete event', 'error');
+                }
+            } catch (error) {
+                console.error('Delete event error:', error);
+                showAlert('Failed to delete event', 'error');
+            }
+        }
+
+        async function loadAllMedia() {
+            try {
+                const response = await fetch('/api/admin/media/all', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAllMedia(data.media || []);
+                }
+            } catch (error) {
+                console.error('Load all media error:', error);
+            }
+        }
+
+        async function loadPendingMedia() {
+            try {
+                const response = await fetch('/api/admin/media/pending', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayPendingMedia(data.media || []);
+                }
+            } catch (error) {
+                console.error('Load pending media error:', error);
+            }
+        }
+
+        function displayPendingMedia(media) {
+            const container = document.getElementById('pendingMedia');
+            container.innerHTML = '';
+
+            if (media.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No pending media</p>';
+                return;
+            }
+
+            media.forEach(item => {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                mediaItem.innerHTML = `
+                    <div class="media-preview">
+                        ${mediaElement}
+                    </div>
+                    <div class="media-info">
+                        <h4>${item.original_name}</h4>
+                        <p><strong>Uploader:</strong> ${item.user ? item.user.name : 'Unknown'}</p>
+                        <p><strong>Event:</strong> ${item.event ? item.event.name : 'No Event'}</p>
+                        <p><strong>Upload Date:</strong> ${new Date(item.created_at).toLocaleString()}</p>
+                        <p><strong>File Size:</strong> ${formatFileSize(item.file_size)}</p>
+                        <p><strong>Status:</strong> 
+                            <span class="status-badge ${item.is_approved ? 'status-approved' : 'status-revoked'}">
+                                ${item.is_approved ? 'Approved' : 'Revoked'}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="media-actions">
+                        <button class="btn btn-danger" onclick="revokeMedia(${item.id})">Revoke</button>
+                        <button class="btn btn-warning" onclick="deleteMedia(${item.id})">Delete</button>
+                    </div>
+                `;
+                
+                container.appendChild(mediaItem);
+            });
+        }
+
+        async function revokeMedia(mediaId) {
+            if (!confirm('Are you sure you want to revoke this media? It will no longer be visible to users.')) return;
+            
+            try {
+                const response = await fetch(`/api/admin/media/${mediaId}/approve`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ approved: false })
+                });
+
+                if (response.ok) {
+                    showAlert('Media revoked successfully! It is no longer visible to users.', 'success');
+                    loadAllMedia();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to revoke media', 'error');
+                }
+            } catch (error) {
+                console.error('Revoke media error:', error);
+                showAlert('Failed to revoke media', 'error');
+            }
+            }
+
+        async function deleteMedia(mediaId) {
+            if (!confirm('Are you sure you want to delete this media?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/media/${mediaId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    showAlert('Media deleted successfully!', 'success');
+                    loadAllMedia();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to delete media', 'error');
+                }
+            } catch (error) {
+                console.error('Delete media error:', error);
+                showAlert('Failed to delete media', 'error');
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showAlert(message, type = 'info') {
+            // Remove existing alerts
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+
+            document.querySelector('.container').insertBefore(alert, document.querySelector('.header').nextSibling);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function showSection(sectionName, clickedElement) {
+            // Hide all sections
+            document.getElementById('eventSection').classList.add('hidden');
+            document.getElementById('mediaSection').classList.add('hidden');
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section and add active class to clicked link
+            if (sectionName === 'event') {
+                document.getElementById('eventSection').classList.remove('hidden');
+                loadEvents();
+            } else if (sectionName === 'media') {
+                document.getElementById('mediaSection').classList.remove('hidden');
+                loadAllMedia();
+                populateMediaFilters();
+            }
+            
+            clickedElement.classList.add('active');
+        }
+
+        async function populateMediaFilters() {
+            // Populate event filter
+            const eventFilter = document.getElementById('mediaEventFilter');
+            eventFilter.innerHTML = '<option value="">All Events</option>';
+            events.forEach(event => {
+                const option = document.createElement('option');
+                option.value = event.id;
+                option.textContent = event.name;
+                eventFilter.appendChild(option);
+            });
+            
+            // Populate uploader filter with actual users
+            try {
+                const response = await fetch('/api/admin/media/all', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const users = [...new Set(data.media.map(item => item.user?.id).filter(Boolean))];
+                    const userNames = [...new Set(data.media.map(item => item.user?.name || item.user?.email).filter(Boolean))];
+                    
+                    const uploaderFilter = document.getElementById('mediaUploaderFilter');
+                    uploaderFilter.innerHTML = '<option value="">All Uploaders</option>';
+                    
+                    users.forEach((userId, index) => {
+                        const option = document.createElement('option');
+                        option.value = userId;
+                        option.textContent = userNames[index] || `User ${userId}`;
+                        uploaderFilter.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to populate uploader filter:', error);
+            }
+        }
+
+        function filterMedia() {
+            const statusFilter = document.getElementById('mediaStatusFilter').value;
+            const eventFilter = document.getElementById('mediaEventFilter').value;
+            const uploaderFilter = document.getElementById('mediaUploaderFilter').value;
+            const typeFilter = document.getElementById('mediaTypeFilter').value;
+    
+            const sortOrder = document.getElementById('mediaSort').value;
+            const searchQuery = document.getElementById('mediaSearch').value;
+            
+            // Apply filters to the current media data
+            applyFilters(statusFilter, eventFilter, uploaderFilter, typeFilter, sortOrder, searchQuery);
+        }
+
+        function applyFilters(status, event, uploader, type, sort, search) {
+            // Build query parameters
+            const params = new URLSearchParams();
+            
+            if (status) params.append('status', status);
+            if (event) params.append('event_id', event);
+            if (uploader) params.append('uploader_id', uploader);
+            if (type) params.append('type', type);
+            if (sort) params.append('sort', sort);
+            if (search) params.append('search', search);
+            
+
+            
+            loadFilteredMedia(params.toString());
+        }
+
+        async function loadFilteredMedia(queryString) {
+            try {
+                const url = `/api/admin/media/all${queryString ? '?' + queryString : ''}`;
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    displayAllMedia(data.media || []);
+                }
+            } catch (error) {
+                console.error('Load filtered media error:', error);
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('mediaStatusFilter').value = '';
+            document.getElementById('mediaEventFilter').value = '';
+            document.getElementById('mediaUploaderFilter').value = '';
+            document.getElementById('mediaTypeFilter').value = '';
+    
+            document.getElementById('mediaSort').value = 'newest';
+            document.getElementById('mediaSearch').value = '';
+            
+            loadAllMedia();
+        }
+
+        // Debounce function for search input
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function displayAllMedia(media) {
+            const container = document.getElementById('mediaContainer');
+            container.innerHTML = '';
+
+            if (media.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No media found</p>';
+                return;
+            }
+
+            // Update stats
+            updateMediaStats(media);
+
+            media.forEach(item => {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                mediaItem.dataset.mediaId = item.id;
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata" controls></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}" onclick="openMediaPreview('${item.filename}', '${item.mime_type}')">`;
+
+                const statusBadge = getStatusBadge(item.is_approved);
+                const tags = item.tags && item.tags.length > 0 ? 
+                    item.tags.map(tag => `<span class="tag">${tag.name}</span>`).join('') : 
+                    '<span class="tag no-tags">No tags</span>';
+
+                mediaItem.innerHTML = `
+                    <input type="checkbox" class="media-checkbox" onchange="toggleMediaSelection(${item.id}, this.checked)">
+                    <div class="media-preview">
+                        ${mediaElement}
+                        <div class="media-overlay">
+                            <div class="media-type-badge">${isVideo ? 'VIDEO' : 'IMAGE'}</div>
+                        </div>
+                    </div>
+                    <div class="media-info">
+                        <h4>${item.original_name}</h4>
+                        <div class="media-meta">
+                            <p><strong>Uploader:</strong> ${item.user ? item.user.name : 'Unknown'}</p>
+                            <p><strong>Event:</strong> ${item.event ? item.event.name : 'No Event'}</p>
+                            <p><strong>Upload Date:</strong> ${new Date(item.created_at).toLocaleString()}</p>
+                            <p><strong>File Size:</strong> ${formatFileSize(item.file_size)}</p>
+                            <p><strong>Dimensions:</strong> ${item.width && item.height ? `${item.width} × ${item.height}` : 'Unknown'}</p>
+                            ${isVideo && item.duration ? `<p><strong>Duration:</strong> ${formatDuration(item.duration)}</p>` : ''}
+                        </div>
+                        <div class="media-tags">
+                            <strong>Tags:</strong> ${tags}
+                        </div>
+                        <div class="media-status">
+                            ${statusBadge}
+                        </div>
+                    </div>
+                    <div class="media-actions">
+                        <button class="btn btn-danger" onclick="revokeMedia(${item.id})">
+                            <i class="fas fa-undo"></i> Revoke
+                        </button>
+                        <button class="btn btn-outline" onclick="viewMediaDetails(${item.id})">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteMedia(${item.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(mediaItem);
+            });
+        }
+
+
+
+        async function bulkDelete() {
+            if (selectedMedia.size === 0) return;
+            
+            if (!confirm(`Delete ${selectedMedia.size} selected media items? This action cannot be undone!`)) return;
+            
+            const promises = Array.from(selectedMedia).map(id => 
+                fetch(`/api/admin/media/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                })
+            );
+            
+            try {
+                await Promise.all(promises);
+                showAlert(`${selectedMedia.size} media items deleted successfully!`, 'success');
+                clearSelection();
+                loadAllMedia();
+            } catch (error) {
+                showAlert('Failed to delete some media items', 'error');
+            }
+        }
+
+        function updateMediaStats(media) {
+            const total = media.length;
+            const pending = media.filter(item => !item.is_approved).length;
+            const approved = media.filter(item => item.is_approved).length;
+            const rejected = media.filter(item => item.is_approved === false).length;
+            
+            document.getElementById('totalMedia').textContent = total;
+            document.getElementById('pendingMedia').textContent = pending;
+            document.getElementById('approvedMedia').textContent = approved;
+            document.getElementById('rejectedMedia').textContent = rejected;
+        }
+
+        function getStatusBadge(isApproved) {
+            if (isApproved === true) {
+                return '<span class="status-badge approved">Approved</span>';
+            } else if (isApproved === false) {
+                return '<span class="status-badge rejected">Rejected</span>';
+            } else {
+                return '<span class="status-badge pending">Pending</span>';
+            }
+        }
+
+        function formatDuration(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function openMediaPreview(filename, mimeType) {
+            const isVideo = mimeType && mimeType.startsWith('video/');
+            const mediaUrl = `/uploads/${filename}`;
+            
+            const modal = document.createElement('div');
+            modal.className = 'media-preview-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    ${isVideo ? 
+                        `<video src="${mediaUrl}" controls autoplay></video>` : 
+                        `<img src="${mediaUrl}" alt="Media Preview">`
+                    }
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').onclick = () => modal.remove();
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+        }
+
+        function viewMediaDetails(mediaId) {
+            // This could open a detailed modal with full media information
+            // For now, we'll just show an alert with the media ID
+            alert(`Viewing details for media ID: ${mediaId}`);
+        }
+
+        function toggleUserDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function handleDocumentClick(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userEmail = document.getElementById('userEmail');
+            
+            if (!userEmail.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                if (authToken) {
+                    await fetch('/api/auth/logout', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    });
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            } finally {
+                // Clear local storage and redirect to home
+                localStorage.removeItem('authToken');
+                authToken = null;
+                currentUser = null;
+                
+                // Redirect to home page
+                window.location.href = '/';
+            }
+        }
+
+        // Media selection tracking
+        let selectedMedia = new Set();
+
+        function toggleMediaSelection(mediaId, isSelected) {
+            if (isSelected) {
+                selectedMedia.add(mediaId);
+            } else {
+                selectedMedia.delete(mediaId);
+            }
+            
+            updateBulkActionsBar();
+            updateMediaItemSelection(mediaId, isSelected);
+        }
+
+        function updateMediaItemSelection(mediaId, isSelected) {
+            const mediaItem = document.querySelector(`[data-media-id="${mediaId}"]`);
+            if (mediaItem) {
+                if (isSelected) {
+                    mediaItem.classList.add('selected');
+                } else {
+                    mediaItem.classList.remove('selected');
+                }
+            }
+        }
+
+        function updateBulkActionsBar() {
+            const bulkBar = document.getElementById('bulkActionsBar');
+            const selectedCount = document.getElementById('selectedCount');
+            
+            if (selectedMedia.size > 0) {
+                bulkBar.classList.remove('hidden');
+                selectedCount.textContent = selectedMedia.size;
+            } else {
+                bulkBar.classList.add('hidden');
+            }
+        }
+
+        function clearSelection() {
+            selectedMedia.clear();
+            document.querySelectorAll('.media-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.querySelectorAll('.media-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            updateBulkActionsBar();
+        }
+
+        async function bulkApprove() {
+            if (selectedMedia.size === 0) return;
+            
+            if (!confirm(`Approve ${selectedMedia.size} selected media items?`)) return;
+            
+            const promises = Array.from(selectedMedia).map(id => 
+                fetch(`/api/admin/media/${id}/approve`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ approved: true })
+                })
+            );
+            
+            try {
+                await Promise.all(promises);
+                showAlert(`${selectedMedia.size} media items approved successfully!`, 'success');
+                clearSelection();
+                loadAllMedia();
+            } catch (error) {
+                showAlert('Failed to approve some media items', 'error');
+            }
+        }
+
+        async function bulkReject() {
+            if (selectedMedia.size === 0) return;
+            
+            if (!confirm(`Reject ${selectedMedia.size} selected media items?`)) return;
+            
+            const promises = Array.from(selectedMedia).map(id => 
+                fetch(`/api/admin/media/${id}/approve`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ approved: false })
+                })
+            );
+            
+            try {
+                await Promise.all(promises);
+                showAlert(`${selectedMedia.size} media items rejected successfully!`, 'success');
+                clearSelection();
+                loadAllMedia();
+            } catch (error) {
+                showAlert('Failed to reject some media items', 'error');
+            }
+        }
+
+        async function bulkDelete() {
+            if (selectedMedia.size === 0) return;
+            
+            if (!confirm(`Delete ${selectedMedia.size} selected media items? This action cannot be undone!`)) return;
+            
+            const promises = Array.from(selectedMedia).map(id => 
+                fetch(`/api/admin/media/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                })
+            );
+            
+            try {
+                await Promise.all(promises);
+                showAlert(`${selectedMedia.size} media items deleted successfully!`, 'success');
+                clearSelection();
+                loadAllMedia();
+            } catch (error) {
+                showAlert('Failed to delete some media items', 'error');
+            }
+        }
+
+        function updateMediaStats(media) {
+            const total = media.length;
+            const pending = media.filter(item => !item.is_approved).length;
+            const approved = media.filter(item => item.is_approved).length;
+            const rejected = media.filter(item => item.is_approved === false).length;
+            
+            document.getElementById('totalMedia').textContent = total;
+            document.getElementById('pendingMedia').textContent = pending;
+            document.getElementById('approvedMedia').textContent = approved;
+            document.getElementById('rejectedMedia').textContent = rejected;
+        }
+
+        function getStatusBadge(isApproved) {
+            if (isApproved === true) {
+                return '<span class="status-badge approved">Approved</span>';
+            } else if (isApproved === false) {
+                return '<span class="status-badge rejected">Rejected</span>';
+            } else {
+                return '<span class="status-badge pending">Pending</span>';
+            }
+        }
+
+        function formatDuration(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        }
+
+        function openMediaPreview(filename, mimeType) {
+            const isVideo = mimeType && mimeType.startsWith('video/');
+            const mediaUrl = `/uploads/${filename}`;
+            
+            const modal = document.createElement('div');
+            modal.className = 'media-preview-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    ${isVideo ? 
+                        `<video src="${mediaUrl}" controls autoplay></video>` : 
+                        `<img src="${mediaUrl}" alt="Media Preview">`
+                    }
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').onclick = () => modal.remove();
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+        }
+
+        function viewMediaDetails(mediaId) {
+            // This could open a detailed modal with full media information
+            // For now, we'll just show an alert with the media ID
+            alert(`Viewing details for media ID: ${mediaId}`);
+        }
+
+        function viewAsGuest() {
+            // Redirect to main page to view as guest
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html> 

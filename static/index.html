@@ -1,0 +1,4208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Share</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --primary-dark: #5a6fd8;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #f87171;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-accent: #f3f4f6;
+            --border-color: #e5e7eb;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #fff, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .user-details h3 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .user-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .user-email-dropdown {
+            position: relative;
+        }
+
+        .clickable-email {
+            cursor: pointer;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .clickable-email:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            min-width: 150px;
+            z-index: 1000;
+            margin-top: 5px;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-accent);
+        }
+
+        .dropdown-item i {
+            color: var(--text-secondary);
+            width: 16px;
+        }
+
+        .media-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            background: transparent;
+            border: none;
+            padding: 0;
+            border-radius: var(--border-radius);
+        }
+
+        .media-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .media-preview-large {
+            width: 100%;
+            height: 250px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            background: var(--bg-accent);
+            position: relative;
+        }
+
+        .media-preview-large img,
+        .media-preview-large video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .media-card:hover .media-preview-large img,
+        .media-card:hover .media-preview-large video {
+            transform: scale(1.05);
+        }
+
+        .media-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px 15px 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform: translateY(10px);
+        }
+
+        .media-card:hover .media-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .event-name {
+            font-size: 14px;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .section {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        #gallerySection {
+            max-height: 80vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .section h2 {
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #loginSection .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+
+        #loginSection .card {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            /*display: block;*/
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Radio button styling */
+        .radio-group-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: all 0.2s ease;
+        }
+
+        .radio-option:hover {
+            color: var(--primary-color);
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-custom {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-custom::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .radio-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .radio-option:hover .radio-custom {
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: var(--bg-primary);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+        }
+
+        /* Camera Controls Styles */
+        .camera-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .camera-preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .camera-preview video {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .captured-image {
+            margin-top: 15px;
+        }
+
+        .captured-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .camera-preview.hidden,
+        .captured-image.hidden {
+            display: none;
+        }
+
+        /* Quick Photo Modal Styles */
+        .quick-photo-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quick-photo-content h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .capture-form {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .capture-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .capture-form label {
+            /*display: block;*/
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .capture-form input,
+        .capture-form select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+        }
+
+        .capture-form input:focus,
+        .capture-form select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .gallery-container {
+            column-count: 4; /* 4 columns on PC for masonry layout */
+            column-gap: 20px;
+            padding: 20px 0;
+            column-fill: balance; /* Balance columns for better distribution */
+        }
+
+        /* Responsive design for different screen sizes */
+        @media (max-width: 768px) {
+            .gallery-container {
+                column-count: 2; /* 2 columns on mobile */
+            }
+            
+            #loginSection .grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            #loginSection .card {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 1200px) and (min-width: 769px) {
+            .gallery-container {
+                column-count: 3; /* 3 columns on medium screens */
+            }
+        }
+
+        .gallery-item {
+            break-inside: avoid; /* Essential for masonry layout */
+            margin-bottom: 20px; /* Spacing between items */
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-secondary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            /* Ensure items maintain their order in the flow */
+            display: inline-block;
+            width: 100%;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: auto; /* Variable height for masonry layout */
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.8) 0%,
+                rgba(0, 0, 0, 0.4) 50%,
+                rgba(0, 0, 0, 0.8) 100%
+            );
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.95;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            line-height: 1.4;
+        }
+
+        .gallery-overlay .uploader-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gallery-overlay .uploader-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Responsive columns */
+        @media (max-width: 1200px) {
+            .gallery-container {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                column-count: 2;
+                column-gap: 15px;
+            }
+            
+            .gallery-item {
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-container {
+                column-count: 2;
+                column-gap: 10px;
+            }
+            
+            .gallery-item {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .gallery-container {
+                column-count: 2;
+                column-gap: 8px;
+                padding: 15px 0;
+            }
+            
+            .gallery-item {
+                margin-bottom: 8px;
+            }
+            
+            .gallery-overlay {
+                padding: 15px;
+            }
+            
+            .gallery-overlay h4 {
+                font-size: 16px;
+                margin-bottom: 6px;
+            }
+            
+            .gallery-overlay p {
+                font-size: 12px;
+            }
+            
+            .gallery-overlay .uploader-info {
+                margin-top: 8px;
+                padding-top: 8px;
+            }
+            
+            .gallery-overlay .uploader-avatar {
+                width: 20px;
+                height: 20px;
+                font-size: 10px;
+            }
+        }
+
+        /* Enhanced masonry effects */
+        .gallery-item {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stagger animation for items */
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(7) { animation-delay: 0.7s; }
+        .gallery-item:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Enhanced hover effects */
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .gallery-overlay {
+            z-index: 2;
+        }
+
+        .loading-indicator {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+        }
+
+        .loading-indicator.hidden {
+            display: none;
+        }
+
+        .load-more-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .load-more-container.hidden {
+            display: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #galleryGrid {
+            column-count: 4; /* 4 columns on PC for masonry layout */
+            column-gap: 12px;
+            padding: 20px 0;
+            column-fill: balance; /* Balance columns for better distribution */
+        }
+
+        /* Responsive design for different screen sizes */
+        @media (max-width: 768px) {
+            #galleryGrid {
+                column-count: 2; /* 2 columns on mobile */
+            }
+        }
+
+        @media (max-width: 1200px) and (min-width: 769px) {
+            #galleryGrid {
+                column-count: 3; /* 3 columns on medium screens */
+            }
+        }
+
+        /* Responsive design for different screen sizes */
+        @media (max-width: 768px) {
+            #galleryGrid {
+                grid-template-columns: 1fr; /* Single column on mobile */
+            }
+        }
+
+        @media (min-width: 1200px) {
+            #galleryGrid {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns on large screens */
+            }
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .media-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .media-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .media-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .media-preview img, .media-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-info {
+            flex: 1;
+        }
+
+        .media-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .media-info p {
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-accent);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: var(--bg-accent);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .selected-files {
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-secondary);
+            padding: 15px;
+        }
+
+        .selected-files h4 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--bg-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-preview img, .file-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-preview .file-icon {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .file-remove {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .file-remove:hover {
+            background: #d32f2f;
+            transform: scale(1.1);
+        }
+
+        .upload-progress {
+            margin-top: 15px;
+        }
+
+        .progress-item {
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .alert-error {
+            background: rgba(248, 113, 113, 0.1);
+            color: var(--error-color);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            background-color: var(--bg-primary);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: var(--text-light);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-media {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .modal-media img, .modal-media video {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: var(--border-radius);
+        }
+
+        .modal-info {
+            margin-top: 20px;
+        }
+
+        .modal-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .modal-info p {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .modal-info strong {
+            color: var(--text-primary);
+        }
+
+        .filters {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-input, .filter-select {
+            padding: 10px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-input:focus, .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* My Uploads Section Specific Styling */
+        #myUploadsSection {
+            max-height: 80vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .my-uploads-controls {
+            margin-bottom: 25px;
+        }
+
+        .no-media-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-media-message h3 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .no-media-message p {
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .no-media-message .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .no-media-message .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Manage Controls Styling */
+        .manage-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .delete-controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .select-all-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .select-all-checkbox input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.2s ease;
+            background: var(--bg-primary);
+        }
+
+        .select-all-checkbox input[type="checkbox"]:checked + .checkmark {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .select-all-checkbox input[type="checkbox"]:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .select-all-checkbox input[type="checkbox"]:indeterminate + .checkmark {
+            background: var(--warning-color);
+            border-color: var(--warning-color);
+        }
+
+        .select-all-checkbox input[type="checkbox"]:indeterminate + .checkmark::after {
+            content: '−';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Media Selection and Actions */
+        .media-selection {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+        }
+
+        .media-select{
+            display:none !important
+        }
+
+        .media-checkbox {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .media-checkbox .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .media-checkbox input[type="checkbox"]:checked + .checkmark {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .media-checkbox input[type="checkbox"]:checked + .checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+            border: 1px solid var(--error-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
+        .btn-danger:disabled {
+            background: var(--text-light);
+            border-color: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            border: 1px solid var(--warning-color);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            border-color: #d97706;
+        }
+
+        /* Modal Actions Styling */
+        .modal-actions {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .modal-actions .btn {
+            min-width: 120px;
+        }
+
+        /* Desktop styles for Quick Capture button */
+        .quick-photo-nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+            font-weight: 500;
+        }
+
+        .quick-photo-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+                align-items: stretch;
+            }
+
+            /* First row: Navigation items and user info */
+            .nav-links {
+                flex-direction: row;
+                gap: 8px;
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .nav-links a,
+            .nav-links button {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
+                padding: 12px 8px;
+                border-radius: var(--border-radius);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                background: rgba(255, 255, 255, 0.8);
+                font-size: 12px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            /* Hide Quick Capture button in first row */
+            .nav-links .quick-photo-nav {
+                display: none;
+            }
+
+            /* User info in first row */
+            .user-info {
+                flex-direction: row;
+                gap: 8px;
+                text-align: center;
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+                align-items: center;
+                flex-shrink: 0;
+            }
+
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                flex-shrink: 0;
+            }
+
+            .user-details {
+                text-align: left;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .user-details h3 {
+                font-size: 12px;
+                margin: 0 0 2px 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .user-details p {
+                font-size: 10px;
+                margin: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            /* Second row: Quick Capture button */
+            .quick-photo-nav {
+                display: block;
+                width: 100%;
+                margin-top: 15px;
+                padding: 15px 20px;
+                font-size: 14px;
+                text-align: center;
+                border-radius: var(--border-radius);
+                text-decoration: none;
+            }
+
+            /* Other Mobile Styles */
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .media-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-input, .filter-select {
+                min-width: auto;
+            }
+            
+            .manage-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            
+            .select-all-checkbox {
+                justify-content: center;
+            }
+            
+            .media-selection {
+                top: 8px;
+                left: 8px;
+            }
+        }
+
+        /* Small Mobile Devices */
+        @media (max-width: 480px) {
+            .nav-bar {
+                padding: 12px;
+            }
+
+            .nav-links a,
+            .nav-links button {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .mobile-menu-toggle {
+                font-size: 20px;
+                padding: 6px;
+            }
+
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .user-details h3 {
+                font-size: 14px;
+            }
+
+            .user-details p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Wedding Share</h1>
+            <p>Share your special moments with family and friends</p>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar hidden" id="navBar">
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="active" onclick="showSection('home', this)">Home</a>
+                <a href="#" onclick="showSection('gallery', this)">Gallery</a>
+                <a href="#" onclick="showSection('myUploads', this)">My Uploads</a>
+                <button class="btn btn-outline hidden" id="adminSwitchBtn" onclick="viewAsAdmin()">Switch to Admin</button>
+            </div>
+            <a href="#" onclick="showQuickPhotoModal()" class="quick-photo-nav">
+                <i class="fas fa-camera"></i> Quick Capture
+            </a>
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar" id="userAvatar">G</div>
+                <div class="user-details">
+                    <h3 id="userName">Guest</h3>
+                    <div class="user-email-dropdown">
+                        <p id="userEmail" class="clickable-email">guest@wedding.com</p>
+                        <div class="dropdown-menu hidden" id="userDropdown">
+                            <button class="dropdown-item" onclick="handleLogout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="section" id="loginSection">
+            <h2>Join the Wedding</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Guest Access</h3>
+                    <p>Join as a guest to view and upload photos</p>
+                    <form id="guestForm">
+                        <div class="form-group">
+                            <label for="guestEmail">Email</label>
+                            <input type="email" id="guestEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestName">Name</label>
+                            <input type="text" id="guestName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestPhone">Phone (Optional)</label>
+                            <input type="tel" id="guestPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="weddingCode">Wedding Code</label>
+                            <input type="text" id="weddingCode" required>
+                        </div>
+                        <button type="submit" class="btn">Join Wedding</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Admin Access</h3>
+                    <p>Access the admin panel to manage events and approve media</p>
+                    <a href="/login" class="btn" style="text-decoration: none; display: inline-block; text-align: center;">
+                        <i class="fas fa-lock"></i> Admin Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <div class="section hidden" id="homeSection">
+            <h2>Welcome to Wedding Share</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3><i class="fas fa-upload"></i> Upload Media</h3>
+                    <p>Share your special moments by uploading photos and videos from the wedding events.</p>
+                    <button class="btn" onclick="showSection('upload')">Start Uploading</button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-images"></i> View Gallery</h3>
+                    <p>Browse through all the beautiful memories shared by family and friends.</p>
+                    <button class="btn" onclick="showSection('gallery')">View Gallery</button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Wedding Events</h3>
+                    <p>See all the wedding events and upload media for specific occasions.</p>
+                    <button class="btn" onclick="showSection('events')">View Events</button>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Media Feed</h3>
+                    <p>Check out the latest photos and videos shared by everyone.</p>
+                    <button class="btn" onclick="showSection('media')">View Feed</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="section hidden" id="uploadSection">
+            <h2>Upload Photos & Videos</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="eventSelect">Event</label>
+                    <select id="eventSelect" required>
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tagsInput">Tags (comma separated)</label>
+                    <input type="text" id="tagsInput" placeholder="e.g., family, friends, ceremony">
+                </div>
+                <div class="form-group">
+                    <label class="radio-group-label">Visibility:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="public" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Public (visible to all guests)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="private">
+                            <span class="radio-custom"></span>
+                            <span class="radio-text">Private (only visible to you)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">Click to upload or drag and drop multiple files</div>
+                    <div class="upload-hint">Supports: JPG, PNG, GIF, MP4, AVI (Max: 50MB per file)</div>
+                </div>
+                <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display: none;">
+                <div id="selectedFiles" class="selected-files hidden">
+                    <!-- Selected files will be displayed here -->
+                </div>
+                <button type="submit" class="btn" id="uploadBtn" disabled>Upload All Files</button>
+            </form>
+        </div>
+
+        <!-- Events Section -->
+        <div class="section hidden" id="eventsSection">
+            <h2>Wedding Events</h2>
+            <div class="grid" id="eventsGrid">
+                <!-- Events will be populated here -->
+            </div>
+        </div>
+
+        <!-- Media Feed Section -->
+        <div class="section hidden" id="mediaSection">
+            <h2>Photo & Video Feed</h2>
+            <div class="filters">
+                <select id="eventFilter" class="filter-select" onchange="filterMediaFeed()">
+                    <option value="">All Events</option>
+                </select>
+                <select id="uploaderFilter" class="filter-select" onchange="filterMediaFeed()">
+                    <option value="">All Uploaders</option>
+                </select>
+                <select id="mediaSortOrder" class="filter-select" onchange="filterMediaFeed()">
+                    <option value="desc">Newest First</option>
+                    <option value="asc">Oldest First</option>
+                </select>
+                <button class="btn" onclick="refreshMedia()">Refresh</button>
+            </div>
+            <div id="mediaFeed">
+                <!-- Media items will be populated here -->
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="section hidden" id="gallerySection">
+            <h2>Photo Gallery</h2>
+            <div class="filters">
+                <select id="galleryEventFilter" class="filter-select" onchange="filterGalleryMedia()">
+                    <option value="">All Events</option>
+                </select>
+                <select id="galleryUploaderFilter" class="filter-select" onchange="filterGalleryMedia()">
+                    <option value="">All Uploaders</option>
+                </select>
+                <select id="gallerySortOrder" class="filter-select" onchange="filterGalleryMedia()">
+                    <option value="desc">Newest First</option>
+                    <option value="asc">Oldest First</option>
+                </select>
+                <button class="btn" onclick="loadGalleryMedia()">Refresh Gallery</button>
+            </div>
+            <div id="galleryGrid" class="gallery-container">
+                <!-- Gallery items will be populated here -->
+            </div>
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Loading more photos...</p>
+            </div>
+            <div id="loadMoreContainer" class="load-more-container hidden">
+                <button class="btn btn-outline" onclick="loadMoreGalleryMedia()" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Photos
+                </button>
+            </div>
+        </div>
+
+        <!-- My Uploads Section -->
+        <div class="section hidden" id="myUploadsSection">
+            <h2><i class="fas fa-user-upload"></i> My Uploads</h2>
+            <div class="filters">
+                <select id="myUploadsEventFilter" class="filter-select" onchange="filterMyUploads()">
+                    <option value="">All Events</option>
+                </select>
+                <select id="myUploadsTypeFilter" class="filter-select" onchange="filterMyUploads()">
+                    <option value="">All Types</option>
+                    <option value="image">Photos Only</option>
+                    <option value="video">Videos Only</option>
+                </select>
+                <select id="myUploadsSortOrder" class="filter-select" onchange="filterMyUploads()">
+                    <option value="desc">Newest First</option>
+                    <option value="asc">Oldest First</option>
+                </select>
+                <button class="btn" onclick="loadMyUploads()">Refresh</button>
+                <button class="btn btn-outline" id="manageBtn" onclick="toggleManageMode()">
+                    <i class="fas fa-edit"></i> Manage
+                </button>
+                <div class="manage-controls hidden" id="manageControls">
+                    <label class="select-all-checkbox">
+                        <input type="checkbox" id="selectAllMedia" onchange="toggleSelectAll()">
+                        <span class="checkmark"></span>
+                        Select All
+                    </label>
+                    <button id="deleteSelectedBtn" class="btn btn-danger" onclick="deleteSelectedMedia()" disabled>
+                        <i class="fas fa-trash"></i> Delete Selected (0)
+                    </button>
+                </div>
+            </div>
+            <div id="myUploadsGrid" class="gallery-container">
+                <!-- User's media items will be populated here -->
+            </div>
+            <div id="myUploadsLoadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Loading more uploads...</p>
+            </div>
+            <div id="myUploadsLoadMoreContainer" class="load-more-container hidden">
+                <button class="btn btn-outline" onclick="loadMoreMyUploads()" id="myUploadsLoadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Uploads
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Media Modal -->
+    <div id="mediaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Modal content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Photo Modal -->
+    <div id="quickPhotoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQuickPhotoModal()">&times;</span>
+            <div class="quick-photo-content">
+                <h3><i class="fas fa-camera"></i> Quick Media Capture</h3>
+                
+                <!-- Camera Controls -->
+                <div class="camera-controls">
+                    <button type="button" class="btn btn-outline" id="cameraBtn" onclick="openCamera()">
+                        <i class="fas fa-camera"></i> Open Camera
+                    </button>
+                    <button type="button" class="btn btn-success hidden" id="captureBtn" onclick="handleCaptureClick()">
+                        <i class="fas fa-camera"></i> Take Photo
+                    </button>
+                    <button type="button" class="btn btn-info" onclick="testCameraAccess()" style="margin-top: 10px;">
+                        <i class="fas fa-bug"></i> Test Camera Access
+                    </button>
+                </div>
+                
+                <!-- Mobile Camera Input -->
+                <div class="mobile-camera-section" style="margin: 20px 0; padding: 15px; border: 2px dashed #ddd; border-radius: 8px; text-align: center; background-color: #f8f9fa;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #333;">
+                        <i class="fas fa-mobile-alt"></i> Quick Mobile Capture
+                    </label>
+                    <div class="mobile-camera-controls">
+                        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px;">
+                            <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" style="display: none;">
+                            <button type="button" class="btn btn-primary" onclick="document.getElementById('mobileCameraInput').click()">
+                                <i class="fas fa-camera"></i> Take Photo
+                            </button>
+                            
+                            <input type="file" id="mobileVideoInput" accept="video/*" capture="environment" style="display: none;">
+                            <button type="button" class="btn btn-info" onclick="document.getElementById('mobileVideoInput').click()">
+                                <i class="fas fa-video"></i> Record Video
+                            </button>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                            This opens your phone's camera directly - works on all mobile devices!
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Mobile Retake Button (hidden by default) -->
+                <div class="mobile-retake-section" style="display: none; margin: 20px 0; text-align: center;">
+                    <button type="button" class="btn btn-warning" onclick="retakeMobilePhoto()">
+                        <i class="fas fa-redo"></i> Retake Photo
+                    </button>
+                </div>
+                
+                <!-- Camera Preview -->
+                <div id="cameraPreview" class="camera-preview hidden">
+                    <video id="cameraVideo" autoplay muted playsinline webkit-playsinline></video>
+                    <canvas id="cameraCanvas" style="display: none;"></canvas>
+                </div>
+                
+                <!-- Captured Image -->
+                <div id="capturedImage" class="captured-image hidden">
+                    <img id="previewImage" alt="Captured photo">
+                    <div class="capture-form">
+                        <div class="form-group">
+                            <label for="quickEventSelect">Event</label>
+                            <select id="quickEventSelect" required>
+                                <option value="">Select an event</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickTagsInput">Tags (comma separated)</label>
+                            <input type="text" id="quickTagsInput" placeholder="e.g., family, friends, ceremony">
+                        </div>
+                        <div class="form-group">
+                            <label class="radio-group-label">Visibility:</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="quickVisibility" value="public" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Public</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="quickVisibility" value="private">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">Private</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-success" onclick="uploadQuickMedia()">
+                            <i class="fas fa-upload"></i> Upload Media
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Camera API polyfill for older Android devices
+        if (navigator.mediaDevices === undefined) {
+            navigator.mediaDevices = {};
+        }
+        
+        // Polyfill getUserMedia for older browsers
+        if (navigator.mediaDevices.getUserMedia === undefined) {
+            navigator.mediaDevices.getUserMedia = function(constraints) {
+                const getUserMedia = navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia;
+                
+                if (!getUserMedia) {
+                    return Promise.reject(new Error('getUserMedia is not implemented in this browser'));
+                }
+                
+                return new Promise(function(resolve, reject) {
+                    getUserMedia.call(navigator, constraints, resolve, reject);
+                });
+            }
+        }
+        
+        let authToken = null;
+        let currentUser = null;
+        let events = [];
+        let uploaderDirectory = new Map();
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            // Log device capabilities for debugging
+            console.log('=== Device Capabilities ===');
+            console.log('User Agent:', navigator.userAgent);
+            console.log('Platform:', navigator.platform);
+            console.log('Vendor:', navigator.vendor);
+            console.log('MediaDevices:', navigator.mediaDevices);
+            console.log('getUserMedia:', navigator.getUserMedia);
+            console.log('webkitGetUserMedia:', navigator.webkitGetUserMedia);
+            console.log('mozGetUserMedia:', navigator.mozGetUserMedia);
+            console.log('msGetUserMedia:', navigator.msGetUserMedia);
+            
+            authToken = localStorage.getItem('authToken');
+            if (authToken) {
+                silentRejoin();
+            }
+            setupEventListeners();
+            setupMobileCamera();
+            detectDeviceAndSetupCamera();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('guestForm').addEventListener('submit', handleGuestAccess);
+            document.getElementById('uploadForm').addEventListener('submit', handleUpload);
+            
+            // User email dropdown handling
+            document.addEventListener('click', handleDocumentClick);
+        }
+
+        async function silentRejoin() {
+            try {
+                const response = await fetch('/api/auth/profile', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUser = data.user;
+                    showAuthenticatedUI();
+                } else {
+                    // Token expired or invalid, clear it
+                    localStorage.removeItem('authToken');
+                    authToken = null;
+                }
+            } catch (error) {
+                console.error('Silent rejoin failed:', error);
+                localStorage.removeItem('authToken');
+                authToken = null;
+            }
+        }
+
+        async function handleGuestAccess(e) {
+            e.preventDefault();
+            
+            const formData = {
+                email: document.getElementById('guestEmail').value,
+                name: document.getElementById('guestName').value,
+                phone: document.getElementById('guestPhone').value,
+                weddingCode: document.getElementById('weddingCode').value
+            };
+
+            try {
+                const response = await fetch('/api/auth/guest', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('authToken', authToken);
+                    showAuthenticatedUI();
+                    showAlert('Welcome to the wedding!', 'success');
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to join wedding', 'error');
+                }
+            } catch (error) {
+                console.error('Guest access error:', error);
+                showAlert('Failed to join wedding', 'error');
+            }
+        }
+
+
+
+        function showAuthenticatedUI() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('navBar').classList.remove('hidden');
+            document.getElementById('homeSection').classList.remove('hidden');
+            
+            displayUserInfo();
+            loadEvents();
+            loadMediaFeed();
+            
+            // Check if user is admin and show admin switch button
+            if (currentUser && currentUser.is_admin) {
+                document.getElementById('adminSwitchBtn').classList.remove('hidden');
+            }
+            
+            // Pre-load gallery media for better user experience
+            // This will load in the background so it's ready when user navigates to gallery
+            setTimeout(() => {
+                loadGalleryMedia();
+            }, 500);
+        }
+
+        function displayUserInfo() {
+            document.getElementById('userName').textContent = currentUser.name || currentUser.email;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = (currentUser.name || currentUser.email).charAt(0).toUpperCase();
+            
+            // Add click event to email for dropdown
+            const userEmail = document.getElementById('userEmail');
+            userEmail.onclick = toggleUserDropdown;
+        }
+
+        async function loadEvents() {
+            try {
+                const response = await fetch('/api/events');
+                if (response.ok) {
+                    const data = await response.json();
+                    events = data.events || [];
+                    displayEvents();
+                    populateEventSelects();
+                }
+            } catch (error) {
+                console.error('Load events error:', error);
+            }
+        }
+
+        function displayEvents() {
+            const grid = document.getElementById('eventsGrid');
+            grid.innerHTML = '';
+
+            events.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${event.name}</h3>
+                    <p><strong>Description:</strong> ${event.description || 'No description'}</p>
+                    <p><strong>Date:</strong> ${new Date(event.date).toLocaleString()}</p>
+                    <p><strong>Location:</strong> ${event.location || 'Location TBD'}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function populateEventSelects() {
+            const eventSelect = document.getElementById('eventSelect');
+            const eventFilter = document.getElementById('eventFilter');
+            const galleryEventFilter = document.getElementById('galleryEventFilter');
+            
+            [eventSelect, eventFilter, galleryEventFilter].forEach(select => {
+                if (select) {
+                    select.innerHTML = '<option value="">Select an event</option>';
+                    events.forEach(event => {
+                        const option = document.createElement('option');
+                        option.value = event.id;
+                        option.textContent = event.name;
+                        select.appendChild(option);
+                    });
+                }
+            });
+        }
+
+        function populateUploaderFilters() {
+            const uploaderFilter = document.getElementById('uploaderFilter');
+            const galleryUploaderFilter = document.getElementById('galleryUploaderFilter');
+            
+            if (uploaderDirectory.size > 0) {
+                [uploaderFilter, galleryUploaderFilter].forEach(select => {
+                    if (select) {
+                        select.innerHTML = '<option value="">All Uploaders</option>';
+                        uploaderDirectory.forEach((name, id) => {
+                            const option = document.createElement('option');
+                            option.value = id;
+                            option.textContent = name;
+                            select.appendChild(option);
+                        });
+                    }
+                });
+            }
+        }
+
+        function handleUploadAreaClick() {
+            console.log('handleUploadAreaClick called');
+            const fileInput = document.getElementById('fileInput');
+            console.log('fileInput in click handler:', fileInput);
+            if (fileInput) {
+                console.log('Triggering file input click');
+                fileInput.click();
+            } else {
+                console.log('fileInput not found in click handler');
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+            console.log('Drag over detected');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+            console.log('Drag leave detected');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            console.log('Drop detected');
+            const files = e.dataTransfer.files;
+            console.log('Files dropped:', files.length);
+            if (files.length > 0) {
+                const fileInput = document.getElementById('fileInput');
+                if (fileInput) {
+                    fileInput.files = files;
+                    handleFileSelect();
+                } else {
+                    console.log('fileInput not found on drop');
+                }
+            }
+        }
+
+        function handleFileSelect() {
+            console.log('handleFileSelect called');
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const uploadArea = document.getElementById('uploadArea');
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            
+            console.log('fileInput:', fileInput);
+            console.log('uploadBtn:', uploadBtn);
+            console.log('uploadArea:', uploadArea);
+            
+            if (!fileInput || !uploadBtn || !uploadArea || !selectedFilesDiv) {
+                console.log('Some elements not found, returning');
+                return;
+            }
+            
+            console.log('Files selected:', fileInput.files.length);
+            if (fileInput.files.length > 0) {
+                uploadBtn.disabled = false;
+                
+                // Show selected files section
+                selectedFilesDiv.classList.remove('hidden');
+                
+                // Display selected files
+                displaySelectedFiles(fileInput.files);
+                
+                // Update upload area
+                const uploadIcon = uploadArea.querySelector('.upload-icon');
+                const uploadText = uploadArea.querySelector('.upload-text');
+                const uploadHint = uploadArea.querySelector('.upload-hint');
+                
+                if (uploadIcon) uploadIcon.innerHTML = '<i class="fas fa-check-circle" style="color: var(--success-color);"></i>';
+                if (uploadText) uploadText.textContent = `${fileInput.files.length} file(s) selected`;
+                if (uploadHint) uploadHint.textContent = 'Click upload to continue';
+            } else {
+                uploadBtn.disabled = true;
+                selectedFilesDiv.classList.add('hidden');
+            }
+        }
+
+        function displaySelectedFiles(files) {
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            if (!selectedFilesDiv) return;
+            
+            selectedFilesDiv.innerHTML = `
+                <h4>Selected Files (${files.length})</h4>
+                ${Array.from(files).map((file, index) => `
+                    <div class="file-item" data-index="${index}">
+                        <div class="file-preview">
+                            ${file.type.startsWith('image/') 
+                                ? `<img src="${URL.createObjectURL(file)}" alt="${file.name}">`
+                                : file.type.startsWith('video/')
+                                ? `<video src="${URL.createObjectURL(file)}" preload="metadata"></video>`
+                                : `<i class="fas fa-file file-icon"></i>`
+                            }
+                        </div>
+                        <div class="file-info">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(file.size)}</div>
+                        </div>
+                        <button class="file-remove" onclick="removeFile(${index})" title="Remove file">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function removeFile(index) {
+            const fileInput = document.getElementById('fileInput');
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            
+            if (!fileInput || !selectedFilesDiv) return;
+            
+            // Create a new FileList-like object without the removed file
+            const dt = new DataTransfer();
+            Array.from(fileInput.files).forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+            
+            fileInput.files = dt.files;
+            
+            // Update display
+            if (fileInput.files.length > 0) {
+                displaySelectedFiles(fileInput.files);
+                document.getElementById('uploadBtn').disabled = false;
+            } else {
+                selectedFilesDiv.classList.add('hidden');
+                document.getElementById('uploadBtn').disabled = true;
+                resetUploadArea();
+            }
+        }
+
+        function resetUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            if (uploadArea) {
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">Click to upload or drag and drop multiple files</div>
+                    <div class="upload-hint">Supports: JPG, PNG, GIF, MP4, AVI (Max: 50MB per file)</div>
+                `;
+            }
+        }
+
+        async function handleUpload(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput || !fileInput.files || !fileInput.files.length) {
+                showAlert('Please select files to upload', 'error');
+                return;
+            }
+
+            const eventSelect = document.getElementById('eventSelect');
+            const tagsInput = document.getElementById('tagsInput');
+            const visibilityRadios = document.querySelectorAll('input[name="visibility"]');
+            
+            if (!eventSelect || !tagsInput || visibilityRadios.length === 0) {
+                showAlert('Upload form elements not found', 'error');
+                return;
+            }
+
+            // Get selected visibility value
+            let selectedVisibility = 'public';
+            visibilityRadios.forEach(radio => {
+                if (radio.checked) {
+                    selectedVisibility = radio.value;
+                }
+            });
+
+            const files = Array.from(fileInput.files);
+            const totalFiles = files.length;
+            let uploadedCount = 0;
+            let failedCount = 0;
+            const failedFiles = [];
+
+            // Disable upload button and show progress
+            const uploadBtn = document.getElementById('uploadBtn');
+            uploadBtn.disabled = true;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+            // Show progress section
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            const progressSection = document.createElement('div');
+            progressSection.className = 'upload-progress';
+            progressSection.innerHTML = `
+                <h4>Upload Progress</h4>
+                ${files.map((file, index) => `
+                    <div class="progress-item" data-file="${index}">
+                        <div class="progress-text">${file.name} - <span class="status">Pending</span></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+            selectedFilesDiv.appendChild(progressSection);
+
+            // Upload files one by one
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const progressItem = progressSection.querySelector(`[data-file="${i}"]`);
+                const progressFill = progressItem.querySelector('.progress-fill');
+                const statusSpan = progressItem.querySelector('.status');
+
+                try {
+                    statusSpan.textContent = 'Uploading...';
+                    progressFill.style.width = '50%';
+
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('event_id', eventSelect.value);
+                    formData.append('tags', tagsInput.value);
+                    formData.append('is_private', selectedVisibility === 'private');
+
+                    const response = await fetch('/api/media/upload', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${authToken}` },
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        uploadedCount++;
+                        statusSpan.textContent = 'Success';
+                        progressFill.style.width = '100%';
+                        progressFill.style.background = 'var(--success-color)';
+                    } else {
+                        failedCount++;
+                        const error = await response.json();
+                        failedFiles.push({ name: file.name, error: error.error || 'Upload failed' });
+                        statusSpan.textContent = 'Failed';
+                        progressFill.style.background = 'var(--error-color)';
+                    }
+                } catch (error) {
+                    failedCount++;
+                    failedFiles.push({ name: file.name, error: 'Network error' });
+                    statusSpan.textContent = 'Failed';
+                    progressFill.style.background = 'var(--error-color)';
+                }
+            }
+
+            // Show final results
+            if (failedCount === 0) {
+                showAlert(`All ${totalFiles} files uploaded successfully!`, 'success');
+            } else if (uploadedCount === 0) {
+                showAlert(`All ${totalFiles} files failed to upload`, 'error');
+            } else {
+                showAlert(`${uploadedCount} files uploaded successfully, ${failedCount} failed`, 'warning');
+            }
+
+            // Reset form and refresh displays
+            document.getElementById('uploadForm').reset();
+            document.getElementById('selectedFiles').classList.add('hidden');
+            resetUploadArea();
+            document.getElementById('uploadBtn').disabled = true;
+            document.getElementById('uploadBtn').innerHTML = 'Upload All Files';
+            
+            // Redirect to My Uploads page after successful upload (if any files were uploaded)
+            if (uploadedCount > 0) {
+                setTimeout(() => {
+                    showSection('myUploads');
+                    // Update navigation active state
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    document.querySelector('.nav-links a[onclick*="myUploads"]').classList.add('active');
+                    
+                    // Load the user's uploads to show the newly uploaded media
+                    loadMyUploads();
+                }, 1500); // 1.5 second delay to show success message
+            } else {
+                // If no files were uploaded, just refresh current displays
+                loadMediaFeed();
+                
+                // Also refresh gallery if it's currently visible
+                const gallerySection = document.getElementById('gallerySection');
+                if (gallerySection && !gallerySection.classList.contains('hidden')) {
+                    loadGalleryMedia();
+                }
+            }
+        }
+
+        async function loadMediaFeed() {
+            try {
+                const sortOrder = document.getElementById('mediaSortOrder')?.value || 'desc';
+                const response = await fetch(`/api/media/feed?sort=${sortOrder}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    displayMediaFeed(data.media || []);
+                    
+                    // Store the current sort order to detect changes
+                    const sortOrderElement = document.getElementById('mediaSortOrder');
+                    if (sortOrderElement) {
+                        sortOrderElement.dataset.lastSort = sortOrder;
+                    }
+                }
+            } catch (error) {
+                console.error('Load media error:', error);
+            }
+        }
+
+        function displayMediaFeed(media) {
+            const feed = document.getElementById('mediaFeed');
+            feed.innerHTML = '';
+
+            if (media.length === 0) {
+                feed.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No media found</p>';
+                return;
+            }
+
+            // Build uploader directory
+            uploaderDirectory.clear();
+            media.forEach(item => {
+                if (item.user) {
+                    uploaderDirectory.set(item.user.id, item.user.name || item.user.email);
+                }
+            });
+
+            // Populate uploader filters after building directory
+            populateUploaderFilters();
+
+            media.forEach(item => {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                mediaItem.onclick = () => showMediaModal(item);
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                mediaItem.innerHTML = `
+                    <div class="media-preview">
+                        ${mediaElement}
+                    </div>
+                    <div class="media-info">
+                        <h4>${item.original_name}</h4>
+                        <p><strong>Uploader:</strong> ${getUploaderName(item.user_id)}</p>
+                        <p><strong>Event:</strong> ${item.event ? item.event.name : 'No Event'}</p>
+                        <p><strong>Upload Date:</strong> ${new Date(item.created_at).toLocaleString()}</p>
+                        <p><strong>Status:</strong> ${item.is_approved ? 'Approved' : 'Pending Approval'}</p>
+                    </div>
+                `;
+                
+                feed.appendChild(mediaItem);
+            });
+        }
+
+        function getUploaderName(userId) {
+            if (uploaderDirectory.has(userId)) {
+                return uploaderDirectory.get(userId);
+            }
+            return 'Unknown User';
+        }
+
+        function showMediaModal(media) {
+            const modal = document.getElementById('mediaModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            const isVideo = media.mime_type && media.mime_type.startsWith('video/');
+            const mediaElement = isVideo ? 
+                `<video src="/uploads/${media.filename}" controls></video>` :
+                `<img src="/uploads/${media.filename}" alt="${media.original_name}">`;
+
+            // Check if current user owns this media
+            const currentUser = getCurrentUser();
+            const isOwner = currentUser && currentUser.id === media.user_id;
+            
+            // Add delete button if user owns the media
+            const deleteButton = isOwner ? `
+                <div class="modal-actions">
+                    <button class="btn btn-danger" onclick="deleteMediaFromModal(${media.id})">
+                        <i class="fas fa-trash"></i> Delete Media
+                    </button>
+                </div>
+            ` : '';
+
+            modalContent.innerHTML = `
+                <div class="modal-media">
+                    ${mediaElement}
+                </div>
+                <div class="modal-info">
+                    <h3>${media.original_name}</h3>
+                    <p><strong>Uploader:</strong> ${getUploaderName(media.user_id)}</p>
+                    <p><strong>Event:</strong> ${media.event ? media.event.name : 'No Event'}</p>
+                    <p><strong>Upload Date:</strong> ${new Date(media.created_at).toLocaleString()}</p>
+                    <p><strong>File Size:</strong> ${formatFileSize(media.file_size)}</p>
+                    <p><strong>Status:</strong> ${media.is_approved ? 'Approved' : 'Pending Approval'}</p>
+                    <p><strong>Privacy:</strong> ${media.is_private ? 'Private' : 'Public'}</p>
+                    ${media.tags && media.tags.length > 0 ? `<p><strong>Tags:</strong> ${media.tags.map(tag => tag.name).join(', ')}</p>` : ''}
+                </div>
+                ${deleteButton}
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('mediaModal').style.display = 'none';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showSection(sectionName, clickedElement) {
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section and activate nav link
+            const targetSection = document.getElementById(sectionName + 'Section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            if (clickedElement) {
+                clickedElement.classList.add('active');
+            }
+
+            // Auto-load content for specific sections
+            if (sectionName === 'gallery') {
+                // Small delay to ensure section is visible
+                setTimeout(() => {
+                    // Check if we already have gallery media loaded
+                    if (allGalleryMedia.length === 0) {
+                        loadGalleryMedia();
+                    } else {
+                        // Refresh to get any new content
+                        loadGalleryMedia();
+                    }
+                }, 100);
+            } else if (sectionName === 'media') {
+                // Auto-load media feed when media section is shown
+                setTimeout(() => {
+                    loadMediaFeed();
+                }, 100);
+            } else if (sectionName === 'upload') {
+                // Reset upload form when showing upload section
+                setTimeout(() => {
+                    resetUploadForm();
+                }, 100);
+            } else if (sectionName === 'myUploads') {
+                // Auto-load user's uploads when my uploads section is shown
+                setTimeout(() => {
+                    loadMyUploads();
+                }, 100);
+            }
+        }
+
+        function refreshMedia() {
+            filterMediaFeed();
+        }
+
+        let allGalleryMedia = []; // Store all media for filtering
+        let currentGalleryPage = 0;
+        let isLoadingMore = false;
+        let hasMoreMedia = true;
+        const GALLERY_ITEMS_PER_PAGE = 10;
+
+        async function loadGalleryMedia() {
+            try {
+                // Show loading indicator for initial load
+                const galleryGrid = document.getElementById('galleryGrid');
+                if (galleryGrid && galleryGrid.children.length === 0) {
+                    galleryGrid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                            <div class="spinner"></div>
+                            <p style="margin-top: 15px; color: var(--text-secondary);">Loading gallery...</p>
+                        </div>
+                    `;
+                }
+                
+                const sortOrder = document.getElementById('gallerySortOrder')?.value || 'desc';
+                const response = await fetch(`/api/media/feed?sort=${sortOrder}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    allGalleryMedia = data.media || [];
+                    currentGalleryPage = 0; // Reset to first page
+                    hasMoreMedia = allGalleryMedia.length > GALLERY_ITEMS_PER_PAGE;
+                    
+                    // Store the current sort order to detect changes
+                    const sortOrderElement = document.getElementById('gallerySortOrder');
+                    if (sortOrderElement) {
+                        sortOrderElement.dataset.lastSort = sortOrder;
+                    }
+                    
+                    displayGalleryMedia(allGalleryMedia, true); // Clear and show first page
+                    
+                    // Set up infinite scroll after initial load
+                    setupInfiniteScroll();
+                }
+            } catch (error) {
+                console.error('Load gallery media error:', error);
+                // Show error message in gallery
+                const galleryGrid = document.getElementById('galleryGrid');
+                if (galleryGrid) {
+                    galleryGrid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--error-color);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 15px;"></i>
+                            <p>Failed to load gallery. Please try again.</p>
+                            <button class="btn" onclick="loadGalleryMedia()">Retry</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function setupInfiniteScroll() {
+            const gallerySection = document.getElementById('gallerySection');
+            if (!gallerySection) return;
+
+            // Remove existing scroll listener
+            gallerySection.removeEventListener('scroll', handleGalleryScroll);
+            
+            // Add scroll listener for infinite scroll
+            gallerySection.addEventListener('scroll', handleGalleryScroll);
+        }
+
+        function handleGalleryScroll(event) {
+            const target = event.target;
+            const scrollTop = target.scrollTop;
+            const scrollHeight = target.scrollHeight;
+            const clientHeight = target.clientHeight;
+            
+            // Check if we're near the bottom (within 100px) and not already loading
+            if (scrollHeight - scrollTop - clientHeight < 100 && hasMoreMedia && !isLoadingMore) {
+                // Add a small delay to prevent multiple rapid calls
+                setTimeout(() => {
+                    if (hasMoreMedia && !isLoadingMore) {
+                        loadMoreGalleryMedia();
+                    }
+                }, 100);
+            }
+        }
+
+        async function loadMoreGalleryMedia() {
+            if (isLoadingMore || !hasMoreMedia) {
+                return;
+            }
+            
+            isLoadingMore = true;
+            showLoadingIndicator(true);
+            
+            // Disable load more button while loading
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (loadMoreBtn) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            }
+            
+            // Simulate loading delay for better UX
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            currentGalleryPage++;
+            const startIndex = (currentGalleryPage - 1) * GALLERY_ITEMS_PER_PAGE;
+            const endIndex = startIndex + GALLERY_ITEMS_PER_PAGE;
+            
+            // Check if we have more media to show
+            if (endIndex >= allGalleryMedia.length) {
+                hasMoreMedia = false;
+            }
+            
+            // Get only the new items for this page to avoid duplication
+            const newItems = allGalleryMedia.slice(startIndex, endIndex);
+            
+            // Append only the new items
+            appendGalleryMedia(newItems);
+            
+            isLoadingMore = false;
+            showLoadingIndicator(false);
+            
+            // Re-enable load more button
+            if (loadMoreBtn) {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.innerHTML = '<i class="fas fa-plus"></i> Load More Photos';
+            }
+        }
+
+        function showLoadingIndicator(show) {
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            if (loadingIndicator) {
+                loadingIndicator.classList.toggle('hidden', !show);
+            }
+        }
+
+        function filterGalleryMedia() {
+            const eventFilter = document.getElementById('galleryEventFilter');
+            const uploaderFilter = document.getElementById('galleryUploaderFilter');
+            const sortOrder = document.getElementById('gallerySortOrder');
+            
+            if (!eventFilter || !uploaderFilter || !sortOrder) return;
+            
+            const selectedEvent = eventFilter.value;
+            const selectedUploader = uploaderFilter.value;
+            const selectedSort = sortOrder.value;
+            
+            // If sort order changed, reload media from server
+            if (selectedSort !== (sortOrder.dataset.lastSort || 'desc')) {
+                sortOrder.dataset.lastSort = selectedSort;
+                loadGalleryMedia();
+                return;
+            }
+            
+            let filteredMedia = allGalleryMedia;
+            
+            if (selectedEvent) {
+                filteredMedia = filteredMedia.filter(item => 
+                    item.event_id && item.event_id.toString() === selectedEvent
+                );
+            }
+            
+            if (selectedUploader) {
+                filteredMedia = filteredMedia.filter(item => 
+                    item.user_id && item.user_id.toString() === selectedUploader
+                );
+            }
+            
+            // Reset pagination when filtering
+            currentGalleryPage = 0;
+            hasMoreMedia = filteredMedia.length > GALLERY_ITEMS_PER_PAGE;
+            
+            // Clear existing content and display filtered results
+            displayGalleryMedia(filteredMedia, true);
+            
+            // Update load more button visibility
+            updateLoadMoreButton();
+        }
+
+        // Function to handle media feed filtering and sorting
+        function filterMediaFeed() {
+            const eventFilter = document.getElementById('eventFilter');
+            const uploaderFilter = document.getElementById('uploaderFilter');
+            const sortOrder = document.getElementById('mediaSortOrder');
+            
+            if (!eventFilter || !uploaderFilter || !sortOrder) return;
+            
+            const selectedEvent = eventFilter.value;
+            const selectedUploader = uploaderFilter.value;
+            const selectedSort = sortOrder.value;
+            
+            // If sort order changed, reload media from server
+            if (selectedSort !== (sortOrder.dataset.lastSort || 'desc')) {
+                sortOrder.dataset.lastSort = selectedSort;
+                loadMediaFeed();
+                return;
+            }
+            
+            // For now, just reload the media feed when filters change
+            // This ensures we get fresh data with current filters
+            loadMediaFeed();
+        }
+
+        function displayGalleryMedia(media, clearFirst = true) {
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (!galleryGrid) return;
+            
+            if (clearFirst) {
+                galleryGrid.innerHTML = '';
+                // Reset pagination when clearing
+                currentGalleryPage = 0;
+            }
+
+            if (media.length === 0) {
+                if (clearFirst) {
+                    galleryGrid.innerHTML = '<p style="text-align: center; color: var(--text-secondary); grid-column: 1 / -1;">No media found</p>';
+                }
+                return;
+            }
+
+            // Build uploader directory
+            uploaderDirectory.clear();
+            media.forEach(item => {
+                if (item.user) {
+                    uploaderDirectory.set(item.user.id, item.user.name || item.user.email);
+                }
+            });
+
+            // Calculate which items to show based on current page
+            const startIndex = clearFirst ? 0 : (currentGalleryPage - 1) * GALLERY_ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + GALLERY_ITEMS_PER_PAGE, media.length);
+            const itemsToShow = media.slice(startIndex, endIndex);
+
+            itemsToShow.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.mediaId = item.id; // Add data attribute for duplicate checking
+                galleryItem.onclick = () => showMediaModal(item);
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                const eventName = item.event ? item.event.name : 'No Event';
+                const uploaderName = item.user ? (item.user.name || item.user.email) : 'Unknown';
+                const uploadDate = new Date(item.created_at).toLocaleDateString();
+                const uploaderInitial = uploaderName.charAt(0).toUpperCase();
+
+                galleryItem.innerHTML = `
+                    ${mediaElement}
+                    <div class="gallery-overlay">
+                        <h4>${eventName}</h4>
+                        <p>${uploadDate}</p>
+                        <div class="uploader-info">
+                            <div class="uploader-avatar">${uploaderInitial}</div>
+                            <span>${uploaderName}</span>
+                        </div>
+                    </div>
+                `;
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+
+            // Update hasMoreMedia flag and show/hide load more button
+            hasMoreMedia = endIndex < media.length;
+            updateLoadMoreButton();
+        }
+
+        function updateLoadMoreButton() {
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            if (loadMoreContainer) {
+                loadMoreContainer.classList.toggle('hidden', !hasMoreMedia);
+            }
+        }
+
+        function triggerMasonryReflow() {
+            // Force a reflow of the masonry layout by temporarily changing column-count
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (galleryGrid) {
+                const currentColumnCount = getComputedStyle(galleryGrid).columnCount;
+                // Temporarily set to 1 column to force reflow
+                galleryGrid.style.columnCount = '1';
+                // Use requestAnimationFrame to ensure the change is applied before reverting
+                requestAnimationFrame(() => {
+                    galleryGrid.style.columnCount = currentColumnCount;
+                    // Force a second reflow to ensure proper distribution
+                    setTimeout(() => {
+                        galleryGrid.style.columnCount = '1';
+                        requestAnimationFrame(() => {
+                            galleryGrid.style.columnCount = currentColumnCount;
+                        });
+                    }, 50);
+                });
+            }
+        }
+
+        function appendGalleryMedia(media) {
+            const galleryGrid = document.getElementById('galleryGrid');
+            if (!galleryGrid) return;
+
+            if (media.length === 0) {
+                return;
+            }
+
+            // Build uploader directory for new items
+            media.forEach(item => {
+                if (item.user) {
+                    uploaderDirectory.set(item.user.id, item.user.name || item.user.email);
+                }
+            });
+
+            // Create a document fragment to batch all additions
+            const fragment = document.createDocumentFragment();
+
+            // Prepare new items, checking for duplicates
+            media.forEach(item => {
+                // Check if this item already exists in the grid to prevent duplication
+                const existingItem = galleryGrid.querySelector(`[data-media-id="${item.id}"]`);
+                if (existingItem) {
+                    console.log('Skipping duplicate item:', item.id);
+                    return; // Skip this item if it already exists
+                }
+
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.mediaId = item.id; // Add data attribute for duplicate checking
+                galleryItem.onclick = () => showMediaModal(item);
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                const eventName = item.event ? item.event.name : 'No Event';
+                const uploaderName = item.user ? (item.user.name || item.user.email) : 'Unknown';
+                const uploadDate = new Date(item.created_at).toLocaleDateString();
+                const uploaderInitial = uploaderName.charAt(0).toUpperCase();
+
+                galleryItem.innerHTML = `
+                    ${mediaElement}
+                    <div class="gallery-overlay">
+                        <h4>${eventName}</h4>
+                        <p>${uploadDate}</p>
+                        <div class="uploader-info">
+                            <div class="uploader-avatar">${uploaderInitial}</div>
+                            <span>${uploaderName}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Add to fragment instead of directly to grid
+                fragment.appendChild(galleryItem);
+            });
+
+            // Append all new items at once to minimize reflow
+            if (fragment.children.length > 0) {
+                galleryGrid.appendChild(fragment);
+                
+                // Trigger masonry reflow to ensure proper column distribution
+                setTimeout(() => {
+                    triggerMasonryReflow();
+                }, 100); // Small delay to ensure DOM is updated
+            }
+        }
+
+        function resetUploadForm() {
+            console.log('resetUploadForm called');
+            const uploadForm = document.getElementById('uploadForm');
+            const uploadArea = document.getElementById('uploadArea');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const fileInput = document.getElementById('fileInput');
+            const selectedFilesDiv = document.getElementById('selectedFiles');
+            
+            console.log('Elements found:', { uploadForm, uploadArea, uploadBtn, fileInput });
+            
+            if (uploadForm) uploadForm.reset();
+            
+            // Reset radio buttons to default (public)
+            const publicRadio = document.querySelector('input[name="visibility"][value="public"]');
+            if (publicRadio) {
+                publicRadio.checked = true;
+            }
+            
+            // Hide selected files section
+            if (selectedFilesDiv) {
+                selectedFilesDiv.classList.add('hidden');
+                selectedFilesDiv.innerHTML = '';
+            }
+            
+            if (uploadArea) {
+                // Only update the content, not the entire innerHTML
+                const uploadIcon = uploadArea.querySelector('.upload-icon');
+                const uploadText = uploadArea.querySelector('.upload-text');
+                const uploadHint = uploadArea.querySelector('.upload-hint');
+                
+                if (uploadIcon) uploadIcon.innerHTML = '<i class="fas fa-cloud-upload-alt"></i>';
+                if (uploadText) uploadText.textContent = 'Click to upload or drag and drop multiple files';
+                if (uploadHint) uploadHint.textContent = 'Supports: JPG, PNG, GIF, MP4, AVI (Max: 50MB per file)';
+            }
+            if (uploadBtn) {
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = 'Upload All Files';
+            }
+            
+            // Set up file upload event listeners
+            if (uploadArea && fileInput) {
+                console.log('Setting up event listeners');
+                // Remove existing listeners to avoid duplicates
+                uploadArea.removeEventListener('click', handleUploadAreaClick);
+                uploadArea.removeEventListener('dragover', handleDragOver);
+                uploadArea.removeEventListener('dragleave', handleDragLeave);
+                uploadArea.removeEventListener('drop', handleDrop);
+                fileInput.removeEventListener('change', handleFileSelect);
+                
+                // Add new listeners
+                uploadArea.addEventListener('click', handleUploadAreaClick);
+                uploadArea.addEventListener('dragover', handleDragOver);
+                uploadArea.addEventListener('dragleave', handleDragLeave);
+                uploadArea.addEventListener('drop', handleDrop);
+                fileInput.addEventListener('change', handleFileSelect);
+                
+                console.log('Event listeners set up successfully');
+            } else {
+                console.log('Cannot set up event listeners - missing elements');
+            }
+        }
+
+
+
+        function showAlert(message, type = 'info') {
+            // Remove existing alerts
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+
+            document.querySelector('.container').insertBefore(alert, document.querySelector('.header').nextSibling);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function toggleUserDropdown(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function handleDocumentClick(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userEmail = document.getElementById('userEmail');
+            
+            if (!userEmail.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        async function handleLogout() {
+            try {
+                if (authToken) {
+                    await fetch('/api/auth/logout', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    });
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            } finally {
+                // Clear local storage and reset UI
+                localStorage.removeItem('authToken');
+                authToken = null;
+                currentUser = null;
+                
+                // Hide authenticated sections
+                document.getElementById('navBar').classList.add('hidden');
+                document.getElementById('uploadSection').classList.add('hidden');
+                document.getElementById('eventsSection').classList.add('hidden');
+                document.getElementById('mediaSection').classList.add('hidden');
+                
+                // Show login section
+                document.getElementById('loginSection').classList.remove('hidden');
+                
+                // Reset forms
+                document.getElementById('guestForm').reset();
+                
+                // Reset user info display
+                document.getElementById('userName').textContent = 'Guest';
+                document.getElementById('userEmail').textContent = 'guest@wedding.com';
+                document.getElementById('userAvatar').textContent = 'G';
+                
+                // Hide dropdown
+                document.getElementById('userDropdown').classList.add('hidden');
+                
+                // Hide admin switch button
+                document.getElementById('adminSwitchBtn').classList.add('hidden');
+                
+                showAlert('Logged out successfully', 'success');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('mediaModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+            
+            const quickPhotoModal = document.getElementById('quickPhotoModal');
+            if (event.target === quickPhotoModal) {
+                closeQuickPhotoModal();
+            }
+        }
+
+        function viewAsAdmin() {
+            // Redirect to admin panel
+            window.location.href = '/admin';
+        }
+
+        // Camera functionality
+        let cameraStream = null;
+        let capturedImageBlob = null;
+
+        function showQuickPhotoModal() {
+            
+            // Populate event select
+            populateQuickEventSelect();
+            
+            // Show modal
+            document.getElementById('quickPhotoModal').style.display = 'block';
+            
+            // Reset camera state
+            resetCameraState();
+            
+            // Show appropriate camera option based on device
+            showDeviceAppropriateCameraOption();
+            
+            // Check camera permissions on mobile
+            if (navigator.permissions && navigator.permissions.query) {
+                navigator.permissions.query({ name: 'camera' }).then(result => {
+                    console.log('Camera permission status:', result.state);
+                    if (result.state === 'denied') {
+                        showAlert('Camera access is blocked. Please enable camera permissions in your browser settings.', 'warning');
+                    }
+                }).catch(err => {
+                    console.log('Permission query not supported:', err);
+                });
+            }
+        }
+
+        function closeQuickPhotoModal() {
+            // Stop camera if running
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            
+            // Reset upload button state before hiding modal
+            const uploadBtn = document.querySelector('#quickPhotoModal .capture-form .btn-success');
+            if (uploadBtn) {
+                uploadBtn.disabled = false;
+                uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Media';
+            }
+            
+            // Reset capture button text to "Take Photo"
+            const captureBtn = document.getElementById('captureBtn');
+            if (captureBtn) {
+                captureBtn.innerHTML = '<i class="fas fa-camera"></i> Take Photo';
+            }
+            
+            // Hide modal
+            document.getElementById('quickPhotoModal').style.display = 'none';
+            
+            // Reset state
+            resetCameraState();
+        }
+
+        function resetCameraState() {
+            // Reset all elements to initial state
+            document.getElementById('cameraPreview').classList.add('hidden');
+            document.getElementById('capturedImage').classList.add('hidden');
+            document.getElementById('captureBtn').classList.add('hidden');
+            document.getElementById('cameraBtn').classList.remove('hidden');
+            
+            // Reset mobile elements
+            const mobileRetakeSection = document.querySelector('.mobile-retake-section');
+            if (mobileRetakeSection) mobileRetakeSection.style.display = 'none';
+            
+            // Clear captured image
+            capturedImageBlob = null;
+            
+            // Ensure appropriate camera option is shown after reset
+            if (typeof showDeviceAppropriateCameraOption === 'function') {
+                showDeviceAppropriateCameraOption();
+            }
+        }
+
+        function populateQuickEventSelect() {
+            const eventSelect = document.getElementById('quickEventSelect');
+            eventSelect.innerHTML = '<option value="">Select an event</option>';
+            
+            events.forEach(event => {
+                const option = document.createElement('option');
+                option.value = event.id;
+                option.textContent = event.name;
+                eventSelect.appendChild(option);
+            });
+        }
+
+        async function openCamera() {
+            try {
+                            // Debug info for mobile
+            console.log('Device info:', {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                vendor: navigator.vendor,
+                protocol: location.protocol,
+                hostname: location.hostname,
+                fullUrl: location.href
+            });
+                
+                // Check if any camera API is supported
+                const hasModernAPI = navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+                const hasLegacyAPI = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia;
+                
+                if (!hasModernAPI && !hasLegacyAPI) {
+                    showAlert('Camera is not supported on this device. Try updating your browser or using Chrome/Firefox.', 'error');
+                    return;
+                }
+
+                // Check if running on HTTPS (required for camera on mobile)
+                // Allow local domains and localhost for development
+                const isLocalDomain = location.hostname === 'localhost' || 
+                                    location.hostname === '127.0.0.1' || 
+                                    location.hostname.endsWith('.local') ||
+                                    location.hostname.startsWith('192.168.') ||
+                                    location.hostname.startsWith('10.') ||
+                                    location.hostname.startsWith('172.');
+                
+                if (location.protocol !== 'https:' && !isLocalDomain) {
+                    const currentUrl = `${location.protocol}//${location.hostname}:${location.port}`;
+                    showAlert(`Camera access requires HTTPS on mobile devices. Current URL: ${currentUrl}\n\nSolutions:\n1. Use HTTPS\n2. Access via localhost:8080\n3. Use a .local domain\n4. Use local network IP`, 'error');
+                    return;
+                }
+
+                // Mobile-friendly camera constraints
+                const constraints = {
+                    video: {
+                        facingMode: 'environment', // Use back camera on mobile
+                        width: { ideal: 1280, max: 1920 },
+                        height: { ideal: 720, max: 1080 },
+                        aspectRatio: { ideal: 16/9, max: 4/3 }
+                    }
+                };
+
+                // Try to get camera access using modern API first
+                if (hasModernAPI) {
+                    try {
+                        cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                    } catch (constraintError) {
+                        // Fallback to basic constraints if the ideal ones fail
+                        console.log('Falling back to basic camera constraints:', constraintError);
+                        cameraStream = await navigator.mediaDevices.getUserMedia({ 
+                            video: { facingMode: 'environment' } 
+                        });
+                    }
+                } 
+                // Fallback to legacy API for older devices
+                else if (hasLegacyAPI) {
+                    console.log('Using legacy camera API...');
+                    const getUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia;
+                    
+                    // Legacy API uses callbacks, so we need to wrap it in a Promise
+                    cameraStream = await new Promise((resolve, reject) => {
+                        getUserMedia.call(navigator, { video: true }, resolve, reject);
+                    });
+                }
+
+                // Show camera preview
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = cameraStream;
+                
+                // Wait for video to be ready
+                await new Promise((resolve) => {
+                    video.onloadedmetadata = resolve;
+                });
+                
+                // Show camera controls
+                document.getElementById('cameraPreview').classList.remove('hidden');
+                document.getElementById('captureBtn').classList.remove('hidden');
+                document.getElementById('cameraBtn').classList.add('hidden');
+                
+                // Hide captured image if it exists
+                document.getElementById('capturedImage').classList.add('hidden');
+                
+                showAlert('Camera opened successfully! Click "Take Photo" to capture', 'success');
+                
+            } catch (error) {
+                console.error('Error opening camera:', error);
+                
+                // More specific error messages for mobile
+                if (error.name === 'NotAllowedError') {
+                    showAlert('Camera access denied. Please allow camera access in your browser settings and try again.', 'error');
+                } else if (error.name === 'NotFoundError') {
+                    showAlert('No camera found on this device.', 'error');
+                } else if (error.name === 'NotReadableError') {
+                    showAlert('Camera is already in use by another application.', 'error');
+                } else if (error.name === 'OverconstrainedError') {
+                    showAlert('Camera constraints not supported. Trying with basic settings...', 'info');
+                    // Try again with basic constraints
+                    try {
+                        cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                        // Show camera preview
+                        const video = document.getElementById('cameraVideo');
+                        video.srcObject = cameraStream;
+                        
+                        // Show camera controls
+                        document.getElementById('cameraPreview').classList.remove('hidden');
+                        document.getElementById('captureBtn').classList.remove('hidden');
+                        document.getElementById('cameraBtn').classList.add('hidden');
+                        
+                        showAlert('Camera opened with basic settings! Click "Take Photo" to capture', 'success');
+                    } catch (fallbackError) {
+                        showAlert('Failed to open camera even with basic settings: ' + fallbackError.message, 'error');
+                    }
+                } else {
+                    showAlert('Failed to open camera: ' + error.message, 'error');
+                }
+            }
+        }
+
+                function handleCaptureClick() {
+            if (capturedImageBlob) {
+                // If photo is already captured, retake it
+                retakePhoto();
+            } else {
+                // If no photo captured yet, take a photo
+                capturePhoto();
+            }
+        }
+
+        function capturePhoto() {
+            try {
+                const video = document.getElementById('cameraVideo');
+                const canvas = document.getElementById('cameraCanvas');
+                const context = canvas.getContext('2d');
+                
+                // Set canvas dimensions to match video
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                
+                // Draw video frame to canvas
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Convert canvas to blob
+                canvas.toBlob((blob) => {
+                    capturedImageBlob = blob;
+                    
+                    // Show captured image preview
+                    const previewImage = document.getElementById('previewImage');
+                    previewImage.src = URL.createObjectURL(blob);
+                    
+                    // Hide camera preview and show captured image
+                    document.getElementById('cameraPreview').classList.add('hidden');
+                    document.getElementById('capturedImage').classList.remove('hidden');
+                    
+                    // Change button text to "Retake"
+                    const captureBtn = document.getElementById('captureBtn');
+                    captureBtn.innerHTML = '<i class="fas fa-redo"></i> Retake';
+                    
+                    // Stop camera stream
+                    if (cameraStream) {
+                        cameraStream.getTracks().forEach(track => track.stop());
+                        cameraStream = null;
+                    }
+                    
+                    showAlert('Media captured! Now fill in the details and upload!', 'success');
+                }, 'image/jpeg', 0.8);
+                
+            } catch (error) {
+                console.error('Error capturing photo:', error);
+                showAlert('Failed to capture photo: ' + error.message, 'error');
+            }
+        }
+
+        function retakePhoto() {
+            // Reset captured image
+            capturedImageBlob = null;
+            document.getElementById('capturedImage').classList.add('hidden');
+            
+            // Reset button text to "Take Photo"
+            const captureBtn = document.getElementById('captureBtn');
+            captureBtn.innerHTML = '<i class="fas fa-camera"></i> Take Photo';
+            
+            // Reopen camera
+            openCamera();
+        }
+
+        async function uploadQuickMedia() {
+            if (!capturedImageBlob) {
+                showAlert('No media captured', 'error');
+                return;
+            }
+
+            const eventSelect = document.getElementById('quickEventSelect');
+            const tagsInput = document.getElementById('quickTagsInput');
+            const visibilityRadios = document.querySelectorAll('input[name="quickVisibility"]');
+            
+            // Validate form
+            if (!eventSelect.value) {
+                showAlert('Please select an event', 'error');
+                return;
+            }
+
+            // Get selected visibility value
+            let selectedVisibility = 'public';
+            visibilityRadios.forEach(radio => {
+                if (radio.checked) {
+                    selectedVisibility = radio.value;
+                }
+            });
+
+            try {
+                // Create a File object from the blob
+                const isVideo = capturedImageBlob.type && capturedImageBlob.type.startsWith('video/');
+                const fileExtension = isVideo ? '.mp4' : '.jpg';
+                const fileName = isVideo ? `camera_video_${Date.now()}.mp4` : `camera_photo_${Date.now()}.jpg`;
+                
+                const file = new File([capturedImageBlob], fileName, {
+                    type: capturedImageBlob.type || 'image/jpeg',
+                    lastModified: Date.now()
+                });
+
+                // Create form data
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('event_id', eventSelect.value);
+                formData.append('tags', tagsInput.value);
+                formData.append('is_private', selectedVisibility === 'private');
+
+                // Show loading state
+                const uploadBtn = document.querySelector('#quickPhotoModal .capture-form .btn-success');
+                const originalText = uploadBtn.innerHTML;
+                uploadBtn.disabled = true;
+                uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+                // Upload the photo
+                const response = await fetch('/api/media/upload', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${authToken}` },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const mediaType = isVideo ? 'Video' : 'Photo';
+                    showAlert(`${mediaType} uploaded successfully!`, 'success');
+                    
+                    // Reset button state before closing modal
+                    const uploadBtn = document.querySelector('#quickPhotoModal .capture-form .btn-success');
+                    if (uploadBtn) {
+                        uploadBtn.disabled = false;
+                        uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Media';
+                    }
+                    
+                    // Close modal
+                    closeQuickPhotoModal();
+                    
+                    // Redirect to My Uploads page after successful upload
+                    setTimeout(() => {
+                        showSection('myUploads');
+                        // Update navigation active state
+                        document.querySelectorAll('.nav-links a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        document.querySelector('.nav-links a[onclick*="myUploads"]').classList.add('active');
+                        
+                        // Load the user's uploads to show the newly uploaded media
+                        loadMyUploads();
+                    }, 1500); // 1.5 second delay to show success message
+                } else {
+                    const error = await response.json();
+                    const mediaType = isVideo ? 'video' : 'photo';
+                    showAlert(error.error || `Failed to upload ${mediaType}`, 'error');
+                    
+                    // Reset button state on error
+                    const uploadBtn = document.querySelector('#quickPhotoModal .capture-form .btn-success');
+                    if (uploadBtn) {
+                        uploadBtn.disabled = false;
+                        uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Media';
+                    }
+                }
+            } catch (error) {
+                console.error('Error uploading quick media:', error);
+                const mediaType = isVideo ? 'video' : 'photo';
+                showAlert(`Failed to upload ${mediaType}: ` + error.message, 'error');
+                
+                // Reset button state on exception
+                const uploadBtn = document.querySelector('#quickPhotoModal .capture-form .btn-success');
+                if (uploadBtn) {
+                    uploadBtn.disabled = false;
+                    uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Media';
+                    }
+            }
+        }
+
+        async function testCameraAccess() {
+            console.log('=== Camera Access Test ===');
+            console.log('Current URL:', location.href);
+            console.log('Protocol:', location.protocol);
+            console.log('Hostname:', location.hostname);
+            console.log('Port:', location.port);
+            
+            // Check if this is a local domain
+            const isLocalDomain = location.hostname === 'localhost' || 
+                                location.hostname === '127.0.0.1' || 
+                                location.hostname.endsWith('.local') ||
+                                location.hostname.startsWith('192.168.') ||
+                                location.hostname.startsWith('10.') ||
+                                location.hostname.startsWith('172.');
+            
+            console.log('Is local domain:', isLocalDomain);
+            console.log('Camera access allowed:', location.protocol === 'https:' || isLocalDomain);
+            
+            console.log('Navigator:', navigator);
+            console.log('MediaDevices:', navigator.mediaDevices);
+            console.log('getUserMedia support:', !!navigator.mediaDevices?.getUserMedia);
+            console.log('Legacy getUserMedia support:', !!navigator.getUserMedia);
+            
+            // Check for modern API
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                    console.log('Testing modern camera access...');
+                    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    console.log('✅ Modern camera access successful!');
+                    console.log('Stream tracks:', stream.getTracks());
+                    
+                    // Stop the test stream
+                    stream.getTracks().forEach(track => track.stop());
+                    
+                    showAlert('Camera test successful! Camera should work on this device.', 'success');
+                } catch (error) {
+                    console.error('❌ Modern camera test failed:', error);
+                    showAlert(`Modern camera test failed: ${error.name} - ${error.message}`, 'error');
+                }
+            } 
+            // Check for legacy API (older Android devices)
+            else if (navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia) {
+                console.log('Testing legacy camera access...');
+                const getUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia || navigator.msGetUserMedia;
+                
+                getUserMedia.call(navigator, { video: true }, 
+                    function(stream) {
+                        console.log('✅ Legacy camera access successful!');
+                        console.log('Stream tracks:', stream.getTracks());
+                        
+                        // Stop the test stream
+                        stream.getTracks().forEach(track => track.stop());
+                        
+                        showAlert('Legacy camera test successful! Camera should work on this device.', 'success');
+                    },
+                    function(error) {
+                        console.error('❌ Legacy camera test failed:', error);
+                        showAlert(`Legacy camera test failed: ${error.name || 'Unknown error'}`, 'error');
+                    }
+                );
+            } else {
+                console.log('❌ No camera API supported');
+                showAlert('No camera API supported on this device/browser. Try updating your browser or using Chrome/Firefox.', 'error');
+            }
+        }
+
+        function setupMobileCamera() {
+            const mobileCameraInput = document.getElementById('mobileCameraInput');
+            const mobileVideoInput = document.getElementById('mobileVideoInput');
+            
+            if (mobileCameraInput) {
+                mobileCameraInput.addEventListener('change', function(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        console.log('Mobile camera captured file:', file);
+                        
+                        // Store the captured image blob for mobile
+                        capturedImageBlob = file;
+                        
+                        // Show the captured image and upload form
+                        showMobileCapturedImage(file);
+                        
+                        // Reset the mobile camera input
+                        mobileCameraInput.value = '';
+                    }
+                });
+            }
+            
+            if (mobileVideoInput) {
+                mobileVideoInput.addEventListener('change', function(event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        console.log('Mobile camera captured video:', file);
+                        
+                        // Store the captured video blob for mobile
+                        capturedImageBlob = file; // Reusing the same variable for both
+                        
+                        // Show the captured video and upload form
+                        showMobileCapturedVideo(file);
+                        
+                        // Reset the mobile video input
+                        mobileVideoInput.value = '';
+                    }
+                });
+            }
+        }
+
+        function showMobileCapturedImage(file) {
+            // Hide mobile camera section
+            const mobileCameraSection = document.querySelector('.mobile-camera-section');
+            if (mobileCameraSection) {
+                mobileCameraSection.style.display = 'none';
+            }
+            
+            // Show mobile retake button
+            const mobileRetakeSection = document.querySelector('.mobile-retake-section');
+            if (mobileRetakeSection) {
+                mobileRetakeSection.style.display = 'block';
+            }
+            
+            // Show captured image preview
+            const capturedImage = document.getElementById('capturedImage');
+            const previewImage = document.getElementById('previewImage');
+            
+            if (capturedImage && previewImage) {
+                // Create object URL for the captured file
+                const imageUrl = URL.createObjectURL(file);
+                previewImage.src = imageUrl;
+                
+                // Show the captured image section
+                capturedImage.classList.remove('hidden');
+                
+                // Populate event select if not already done
+                populateQuickEventSelect();
+                
+                showAlert('Media captured! Now fill in the details and upload!', 'success');
+            }
+        }
+
+        function showMobileCapturedVideo(file) {
+            // Hide mobile camera section
+            const mobileCameraSection = document.querySelector('.mobile-camera-section');
+            if (mobileCameraSection) {
+                mobileCameraSection.style.display = 'none';
+            }
+            
+            // Show mobile retake button
+            const mobileRetakeSection = document.querySelector('.mobile-retake-section');
+            if (mobileRetakeSection) {
+                mobileRetakeSection.style.display = 'block';
+            }
+            
+            // Show captured video preview
+            const capturedImage = document.getElementById('capturedImage');
+            const previewImage = document.getElementById('previewImage');
+            
+            if (capturedImage && previewImage) {
+                // Create object URL for the captured file
+                const videoUrl = URL.createObjectURL(file);
+                
+                // Replace the img element with a video element for videos
+                if (file.type.startsWith('video/')) {
+                    previewImage.style.display = 'none';
+                    let videoElement = capturedImage.querySelector('video');
+                    if (!videoElement) {
+                        videoElement = document.createElement('video');
+                        videoElement.controls = true;
+                        videoElement.style.width = '100%';
+                        videoElement.style.maxHeight = '300px';
+                        videoElement.style.objectFit = 'contain';
+                        capturedImage.insertBefore(videoElement, previewImage);
+                    }
+                    videoElement.src = videoUrl;
+                    videoElement.style.display = 'block';
+                } else {
+                    // For images, show the img element
+                    const videoElement = capturedImage.querySelector('video');
+                    if (videoElement) videoElement.style.display = 'none';
+                    previewImage.style.display = 'block';
+                    previewImage.src = videoUrl;
+                }
+                
+                // Show the captured media section
+                capturedImage.classList.remove('hidden');
+                
+                // Populate event select if not already done
+                populateQuickEventSelect();
+                
+                showAlert('Video recorded! Now fill in the details and upload!', 'success');
+            }
+        }
+
+        function retakeMobilePhoto() {
+            // Reset captured media
+            capturedImageBlob = null;
+            
+            // Hide captured media and retake button
+            const capturedImage = document.getElementById('capturedImage');
+            const mobileRetakeSection = document.querySelector('.mobile-retake-section');
+            
+            if (capturedImage) capturedImage.classList.add('hidden');
+            if (mobileRetakeSection) mobileRetakeSection.style.display = 'none';
+            
+            // Show mobile camera section again
+            const mobileCameraSection = document.querySelector('.mobile-camera-section');
+            if (mobileCameraSection) {
+                mobileCameraSection.style.display = 'block';
+            }
+            
+            // Reset video element if it exists
+            const videoElement = capturedImage.querySelector('video');
+            if (videoElement) {
+                videoElement.style.display = 'none';
+            }
+            
+            // Reset image element
+            const previewImage = document.getElementById('previewImage');
+            if (previewImage) {
+                previewImage.style.display = 'block';
+            }
+            
+            showAlert('Ready to capture new media!', 'info');
+        }
+
+        function detectDeviceAndSetupCamera() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 
+                            (navigator.maxTouchPoints && navigator.maxTouchPoints > 2);
+            
+            console.log('Device detected as:', isMobile ? 'Mobile' : 'Desktop');
+            
+            // Store device type globally for use in other functions
+            window.isMobileDevice = isMobile;
+        }
+
+        function showDeviceAppropriateCameraOption() {
+            const cameraControls = document.querySelector('.camera-controls');
+            const mobileCameraSection = document.querySelector('.mobile-camera-section');
+            
+            if (window.isMobileDevice) {
+                // Show mobile camera option, hide JavaScript camera
+                if (cameraControls) cameraControls.style.display = 'none';
+                if (mobileCameraSection) mobileCameraSection.style.display = 'block';
+            } else {
+                // Show JavaScript camera option, hide mobile camera
+                if (cameraControls) cameraControls.style.display = 'block';
+                if (mobileCameraSection) mobileCameraSection.style.display = 'none';
+            }
+        }
+
+        // My Uploads Functions
+        let myUploadsPage = 1;
+        let myUploadsHasMore = true;
+        let myUploadsFilters = {
+            event_id: '',
+            type: '',
+            sort_order: 'desc',
+            search: ''
+        };
+
+        async function loadMyUploads() {
+            if (!authToken) {
+                showAlert('Please log in to view your uploads', 'error');
+                return;
+            }
+
+            try {
+                // Show loading indicator
+                const loadingIndicator = document.getElementById('myUploadsLoadingIndicator');
+                loadingIndicator.classList.remove('hidden');
+
+                // Build query parameters
+                const params = new URLSearchParams();
+                params.append('page', '1');
+                params.append('limit', '12');
+                
+                if (myUploadsFilters.event_id) params.append('event_id', myUploadsFilters.event_id);
+                if (myUploadsFilters.type) params.append('type', myUploadsFilters.type);
+                params.append('sort_order', myUploadsFilters.sort_order);
+                if (myUploadsFilters.search) params.append('search', myUploadsFilters.search);
+
+                const response = await fetch(`/api/media/user-uploads?${params.toString()}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Reset pagination
+                    myUploadsPage = 1;
+                    myUploadsHasMore = data.has_more;
+                    
+                    // Display media
+                    displayMyUploads(data.media);
+                    
+                    // Show/hide load more button
+                    const loadMoreContainer = document.getElementById('myUploadsLoadMoreContainer');
+                    loadMoreContainer.classList.toggle('hidden', !myUploadsHasMore);
+                    
+                    // Populate event filter if not already done
+                    populateMyUploadsEventFilter();
+                    
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to load your uploads', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading my uploads:', error);
+                showAlert('Failed to load your uploads', 'error');
+            } finally {
+                // Hide loading indicator
+                const loadingIndicator = document.getElementById('myUploadsLoadingIndicator');
+                loadingIndicator.classList.add('hidden');
+            }
+        }
+
+        async function loadMoreMyUploads() {
+            if (!myUploadsHasMore || !authToken) return;
+
+            try {
+                myUploadsPage++;
+                
+                // Show loading state on button
+                const loadMoreBtn = document.getElementById('myUploadsLoadMoreBtn');
+                const originalText = loadMoreBtn.innerHTML;
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+                // Build query parameters
+                const params = new URLSearchParams();
+                params.append('page', myUploadsPage.toString());
+                params.append('limit', '12');
+                
+                if (myUploadsFilters.event_id) params.append('event_id', myUploadsFilters.event_id);
+                if (myUploadsFilters.type) params.append('type', myUploadsFilters.type);
+                params.append('sort_order', myUploadsFilters.sort_order);
+                if (myUploadsFilters.search) params.append('search', myUploadsFilters.search);
+
+                const response = await fetch(`/api/media/user-uploads?${params.toString()}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Append new media to existing grid
+                    appendMyUploads(data.media);
+                    
+                    // Update pagination
+                    myUploadsHasMore = data.has_more;
+                    
+                    // Show/hide load more button
+                    const loadMoreContainer = document.getElementById('myUploadsLoadMoreContainer');
+                    loadMoreContainer.classList.toggle('hidden', !myUploadsHasMore);
+                    
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to load more uploads', 'error');
+                    myUploadsPage--; // Revert page number on error
+                }
+            } catch (error) {
+                console.error('Error loading more my uploads:', error);
+                showAlert('Failed to load more uploads', 'error');
+            } finally {
+                // Reset button state
+                const loadMoreBtn = document.getElementById('myUploadsLoadMoreBtn');
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.innerHTML = originalText;
+            }
+        }
+
+        function displayMyUploads(media) {
+            const grid = document.getElementById('myUploadsGrid');
+            if (!grid) return;
+
+            console.log('displayMyUploads called with:', media);
+            console.log('Grid element:', grid);
+
+            if (media.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-media-message">
+                        <i class="fas fa-upload" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                        <h3>No uploads yet</h3>
+                        <p>Start sharing your wedding memories by uploading photos and videos!</p>
+                        <button class="btn" onclick="showSection('upload')">Upload Now</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Clear the grid
+            grid.innerHTML = '';
+
+
+
+            // Add each media item in gallery style
+            media.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.mediaId = item.id;
+                
+                // Make the entire item clickable to show media modal
+                galleryItem.onclick = () => showMediaModal(item);
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                galleryItem.innerHTML = `
+                    <div class="media-selection hidden">
+                        <label class="media-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" class="media-select" value="${item.id}" onchange="updateDeleteButton()">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    ${mediaElement}
+                    <div class="gallery-overlay">
+                        <h4>${item.original_name}</h4>
+                        <p>${item.event ? item.event.name : 'No Event'}</p>
+                        <div class="uploader-info">
+                            <div class="uploader-avatar">${item.user ? (item.user.name || item.user.email).charAt(0).toUpperCase() : 'U'}</div>
+                            <span>${item.user ? (item.user.name || item.user.email) : 'Unknown User'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(galleryItem);
+            });
+        }
+
+
+
+        function appendMyUploads(media) {
+            const grid = document.getElementById('myUploadsGrid');
+            if (!grid) return;
+
+            // Remove "no media" message if it exists
+            const noMediaMessage = grid.querySelector('.no-media-message');
+            if (noMediaMessage) {
+                noMediaMessage.remove();
+            }
+
+            // Append new media in gallery style, checking for duplicates
+            media.forEach(item => {
+                // Check if this item already exists in the grid to prevent duplication
+                const existingItem = grid.querySelector(`[data-media-id="${item.id}"]`);
+                if (existingItem) {
+                    console.log('Skipping duplicate My Uploads item:', item.id);
+                    return; // Skip this item if it already exists
+                }
+
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.mediaId = item.id;
+                
+                const isVideo = item.mime_type && item.mime_type.startsWith('video/');
+                const mediaElement = isVideo ? 
+                    `<video src="/uploads/${item.filename}" preload="metadata"></video>` :
+                    `<img src="/uploads/${item.filename}" alt="${item.original_name}">`;
+
+                galleryItem.innerHTML = `
+                    <div class="media-selection hidden">
+                        <label class="media-checkbox" onclick="event.stopPropagation()">
+                            <input type="checkbox" class="media-select" value="${item.id}" onchange="updateDeleteButton()">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    ${mediaElement}
+                    <div class="gallery-overlay">
+                        <h4>${item.original_name}</h4>
+                        <p>${item.event ? item.event.name : 'No Event'}</p>
+                        <div class="uploader-info">
+                            <div class="uploader-avatar">${item.user ? (item.user.name || item.user.email).charAt(0).toUpperCase() : 'U'}</div>
+                            <span>${item.user ? (item.user.name || item.user.email) : 'Unknown User'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(galleryItem);
+            });
+        }
+
+        function filterMyUploads() {
+            // Get filter values
+            const eventFilter = document.getElementById('myUploadsEventFilter');
+            const typeFilter = document.getElementById('myUploadsTypeFilter');
+            const sortOrder = document.getElementById('myUploadsSortOrder');
+            const searchInput = document.getElementById('myUploadsSearchInput');
+
+            // Update filters object
+            myUploadsFilters.event_id = eventFilter.value;
+            myUploadsFilters.type = typeFilter.value;
+            myUploadsFilters.sort_order = sortOrder.value;
+            myUploadsFilters.search = searchInput.value;
+
+            // Reload media with new filters
+            loadMyUploads();
+        }
+
+        function resetMyUploadsFilters() {
+            // Reset filter elements
+            document.getElementById('myUploadsEventFilter').value = '';
+            document.getElementById('myUploadsTypeFilter').value = '';
+            document.getElementById('myUploadsSortOrder').value = 'desc';
+            document.getElementById('myUploadsSearchInput').value = '';
+
+            // Reset filters object
+            myUploadsFilters = {
+                event_id: '',
+                type: '',
+                sort_order: 'desc',
+                search: ''
+            };
+
+            // Reload media
+            loadMyUploads();
+        }
+
+        function populateMyUploadsEventFilter() {
+            const eventFilter = document.getElementById('myUploadsEventFilter');
+            if (!eventFilter || eventFilter.options.length > 1) return; // Already populated
+
+            // Get events from the main event filter if available
+            const mainEventFilter = document.getElementById('eventFilter');
+            if (mainEventFilter && mainEventFilter.options.length > 1) {
+                // Copy options from main event filter
+                for (let i = 1; i < mainEventFilter.options.length; i++) {
+                    const option = mainEventFilter.options[i];
+                    const newOption = document.createElement('option');
+                    newOption.value = option.value;
+                    newOption.textContent = option.textContent;
+                    eventFilter.appendChild(newOption);
+                }
+            }
+        }
+
+        // Helper function to get current user info
+        function getCurrentUser() {
+            try {
+                const token = localStorage.getItem('authToken');
+                if (!token) return null;
+                
+                // Decode JWT token to get user info
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return {
+                    id: payload.user_id,
+                    email: payload.email,
+                    isAdmin: payload.is_admin
+                };
+            } catch (error) {
+                console.error('Error parsing user token:', error);
+                return null;
+            }
+        }
+
+
+
+        // Toggle manage mode for My Uploads
+        function toggleManageMode() {
+            const manageBtn = document.getElementById('manageBtn');
+            const manageControls = document.getElementById('manageControls');
+            const mediaSelections = document.querySelectorAll('.media-selection');
+            
+            if (manageControls.classList.contains('hidden')) {
+                // Show manage mode
+                manageControls.classList.remove('hidden');
+                mediaSelections.forEach(selection => selection.classList.remove('hidden'));
+                manageBtn.innerHTML = '<i class="fas fa-check"></i> Done';
+                manageBtn.classList.remove('btn-outline');
+                manageBtn.classList.add('btn-warning');
+            } else {
+                // Hide manage mode
+                manageControls.classList.add('hidden');
+                mediaSelections.forEach(selection => selection.classList.add('hidden'));
+                
+                // Uncheck all checkboxes
+                const checkboxes = document.querySelectorAll('.media-select');
+                checkboxes.forEach(cb => cb.checked = false);
+                
+                // Reset select all checkbox
+                const selectAllCheckbox = document.getElementById('selectAllMedia');
+                if (selectAllCheckbox) {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = false;
+                }
+                
+                // Update delete button
+                updateDeleteButton();
+                
+                manageBtn.innerHTML = '<i class="fas fa-edit"></i> Manage';
+                manageBtn.classList.remove('btn-warning');
+                manageBtn.classList.add('btn-outline');
+            }
+        }
+
+        // Delete media from modal
+        async function deleteMediaFromModal(mediaId) {
+            if (!confirm('Are you sure you want to delete this media item? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/media/${mediaId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                if (response.ok) {
+                    showAlert('Media item deleted successfully!', 'success');
+                    // Close modal and reload the media to refresh the display
+                    closeModal();
+                    loadMyUploads();
+                } else {
+                    const error = await response.json();
+                    showAlert(error.error || 'Failed to delete media item', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting media:', error);
+                showAlert('Failed to delete media item. Please try again.', 'error');
+            }
+        }
+
+        // Delete functionality functions
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAllMedia');
+            const mediaCheckboxes = document.querySelectorAll('.media-select');
+            
+            mediaCheckboxes.forEach(checkbox => {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+            
+            updateDeleteButton();
+        }
+
+        function updateDeleteButton() {
+            const selectedCheckboxes = document.querySelectorAll('.media-select:checked');
+            const deleteBtn = document.getElementById('deleteSelectedBtn');
+            const selectAllCheckbox = document.getElementById('selectAllMedia');
+            
+            if (deleteBtn) {
+                deleteBtn.disabled = selectedCheckboxes.length === 0;
+                deleteBtn.innerHTML = `<i class="fas fa-trash"></i> Delete Selected (${selectedCheckboxes.length})`;
+            }
+            
+            // Update select all checkbox state
+            if (selectAllCheckbox) {
+                const totalCheckboxes = document.querySelectorAll('.media-select').length;
+                selectAllCheckbox.checked = selectedCheckboxes.length === totalCheckboxes;
+                selectAllCheckbox.indeterminate = selectedCheckboxes.length > 0 && selectedCheckboxes.length < totalCheckboxes;
+            }
+        }
+
+        async function deleteSelectedMedia() {
+            const selectedCheckboxes = document.querySelectorAll('.media-select:checked');
+            if (selectedCheckboxes.length === 0) return;
+
+            const mediaIds = Array.from(selectedCheckboxes).map(cb => cb.value);
+            
+            if (!confirm(`Are you sure you want to delete ${mediaIds.length} selected media item(s)? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const deleteBtn = document.getElementById('deleteSelectedBtn');
+                const originalText = deleteBtn.innerHTML;
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+
+                // Delete each media item
+                const deletePromises = mediaIds.map(mediaId => 
+                    fetch(`/api/media/${mediaId}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    })
+                );
+
+                const results = await Promise.all(deletePromises);
+                const failedDeletes = results.filter(response => !response.ok);
+
+                if (failedDeletes.length === 0) {
+                    showAlert(`Successfully deleted ${mediaIds.length} media item(s)!`, 'success');
+                    // Reload the media to refresh the display
+                    loadMyUploads();
+                } else {
+                    showAlert(`Failed to delete some media items. Please try again.`, 'error');
+                    // Reset button state
+                    deleteBtn.disabled = false;
+                    deleteBtn.innerHTML = originalText;
+                }
+            } catch (error) {
+                console.error('Error deleting media:', error);
+                showAlert('Failed to delete media items. Please try again.', 'error');
+                
+                // Reset button state
+                const deleteBtn = document.getElementById('deleteSelectedBtn');
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = originalText;
+            }
+        }
+
+
+
+
+
+
+    </script>
+</body>
+</html>
+
